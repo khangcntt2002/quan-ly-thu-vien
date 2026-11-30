@@ -1,0 +1,524 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SPK - Library API",
+    "version": "1.0.0",
+    "description": "Tài liệu Swagger cho các API hiện có trong dự án SPK. API đăng nhập sử dụng JWT Bearer Token."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Máy chủ hiện tại"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "Đăng nhập và cấp JWT"
+    },
+    {
+      "name": "Books",
+      "description": "Quản lý sách"
+    },
+    {
+      "name": "Users",
+      "description": "Quản lý người dùng"
+    },
+    {
+      "name": "Orders",
+      "description": "Đơn hàng"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Gọi POST /api/v1/login, lấy accessToken rồi dán vào Authorize."
+      }
+    },
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "message": {
+            "type": "string",
+            "example": "Du lieu khong hop le"
+          },
+          "errors": {
+            "nullable": true
+          }
+        }
+      },
+      "LoginInput": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "admin@example.com"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "example": "your-password"
+          }
+        }
+      },
+      "BookInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "author"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "example": "Lập trình Node.js"
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 200,
+            "example": "Nguyễn Văn A"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "menuCategory": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "dailyRentalFee": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "BookUpdate": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "menuCategory": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "dailyRentalFee": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "OrderItemInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "quantity",
+          "price"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        }
+      },
+      "OrderInput": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/OrderItemInput"
+            }
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "to": {
+            "type": "string",
+            "format": "email",
+            "description": "Email nhận thay thế; chỉ Admin được dùng."
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Đăng nhập và nhận JWT",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Đăng nhập thành công; trả accessToken và role."
+          },
+          "400": {
+            "description": "Thiếu email hoặc password.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Thông tin đăng nhập không đúng.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Lỗi đăng nhập."
+          }
+        }
+      }
+    },
+    "/api/v1/books": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Lấy danh sách sách",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Danh sách sách (response theo utils/response.js)."
+          },
+          "500": {
+            "description": "Lỗi máy chủ."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Thêm sách (Admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Tạo sách thành công."
+          },
+          "400": {
+            "description": "Dữ liệu không hợp lệ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Thiếu hoặc sai token."
+          },
+          "403": {
+            "description": "Không có quyền Admin."
+          },
+          "500": {
+            "description": "Lỗi máy chủ."
+          }
+        }
+      }
+    },
+    "/api/v1/books/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "MongoDB ObjectId của sách."
+        }
+      ],
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Lấy chi tiết sách",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Thông tin sách."
+          },
+          "400": {
+            "description": "ID không hợp lệ."
+          },
+          "404": {
+            "description": "Không tìm thấy sách."
+          },
+          "500": {
+            "description": "Lỗi máy chủ."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Cập nhật sách (Admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cập nhật thành công."
+          },
+          "400": {
+            "description": "ID hoặc dữ liệu không hợp lệ."
+          },
+          "401": {
+            "description": "Thiếu hoặc sai token."
+          },
+          "403": {
+            "description": "Không có quyền Admin."
+          },
+          "404": {
+            "description": "Không tìm thấy sách."
+          },
+          "500": {
+            "description": "Lỗi máy chủ."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Xóa sách (Admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Xóa thành công, không có nội dung trả về."
+          },
+          "400": {
+            "description": "ID không hợp lệ."
+          },
+          "401": {
+            "description": "Thiếu hoặc sai token."
+          },
+          "403": {
+            "description": "Không có quyền Admin."
+          },
+          "404": {
+            "description": "Không tìm thấy sách."
+          },
+          "500": {
+            "description": "Lỗi máy chủ."
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Lấy danh sách người dùng (Admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Danh sách người dùng; loại bỏ password và __v."
+          },
+          "401": {
+            "description": "Thiếu hoặc sai token."
+          },
+          "403": {
+            "description": "Không có quyền Admin."
+          },
+          "500": {
+            "description": "Lỗi lấy danh sách người dùng."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/sample": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Xem trước đơn hàng mẫu (cần đăng nhập)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Đơn hàng mẫu; không gửi email."
+          },
+          "401": {
+            "description": "Thiếu hoặc sai token."
+          },
+          "500": {
+            "description": "Lỗi máy chủ."
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Tạo đơn hàng và gửi email xác nhận",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Tạo đơn và gửi email thành công."
+          },
+          "400": {
+            "description": "Dữ liệu đơn hàng không hợp lệ."
+          },
+          "401": {
+            "description": "Thiếu hoặc sai token."
+          },
+          "403": {
+            "description": "Chỉ Admin được gửi đến email khác."
+          },
+          "502": {
+            "description": "Không gửi được email xác nhận."
+          }
+        }
+      }
+    }
+  }
+}
