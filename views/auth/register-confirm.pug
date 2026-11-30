@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6
+        h2.text-center.mb-3 Xác Nhận Đăng Ký
+        if error
+          .alert.alert-danger= error
+        if success
+          .alert.alert-success= success
+
+        form(method="POST" action="/register-confirm")
+          input(type="hidden" name="email" value=email)
+          
+          .mb-3
+            label.form-label Mã OTP 6 chữ số
+            input.form-control(type="text" name="otp" required maxlength="6" placeholder="Nhập mã OTP từ email")
+            .form-text Kiểm tra hộp thư email của bạn
+            
+          .mb-3
+            label.form-label Mật khẩu mới
+            input.form-control(type="password" name="password" required placeholder="Ít nhất 6 ký tự")
+            
+          .mb-3
+            label.form-label Xác nhận mật khẩu
+            input.form-control(type="password" name="confirm" required placeholder="Nhập lại mật khẩu")
+            
+          button.btn.btn-success.w-100 Hoàn Tất Đăng Ký
+
+        .text-center.mt-3
+          a(href="/auth/register") ← Nhập lại thông tin
