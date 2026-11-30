@@ -1,0 +1,27 @@
+extends ../layout
+
+block content
+    .row.justify-content-center.py-3.py-md-4
+        .col-md-8.col-lg-6
+            .card.border-0.shadow-sm.rounded-4
+                .card-body.p-4.p-md-5
+                    h1.h3.mb-2 Xác minh OTP
+                    p.text-secondary.mb-4 Nhập mã OTP đã được gửi đến email của bạn.
+                    if error
+                        .alert.alert-danger.mb-3= error
+                    
+                    form(method="POST" action="/reset-otp")
+                        input(type="hidden" name="email" value=email)
+                        
+                        .mb-3
+                            label.form-label Email
+                            input.form-control(type="email" value=email disabled)
+                        
+                        .mb-4
+                            label.form-label Mã OTP (6 chữ số)
+                            input.form-control(type="text" name="otp" maxlength="6" placeholder="Nhập mã OTP" required)
+                        
+                        button.btn.btn-primary.w-100(type="submit") Xác minh
+                    
+                    .mt-3.text-center
+                        a(href="/forgot-password") ← Quay lại
