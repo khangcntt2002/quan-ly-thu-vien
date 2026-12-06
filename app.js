@@ -60,6 +60,8 @@ app.set('views', path.join(__dirname, 'views'));
 // Routes chính của dự án.
 app.use('/', require('./routes/auth.routes'));
 app.use('/admin', require('./routes/admin.routes'));
+// Thêm mới: trang quản lý nhập/xuất kho sách (chỉ admin)
+app.use('/admin/kho', require('./routes/stock.routes'));
 // Route cũ dùng MySQL: chỉ admin được truy cập.
 app.use('/user', requireAuth, requireRole('admin'), require('./routes/userRoute'));
 app.use('/book', require('./routes/bookRoute'));

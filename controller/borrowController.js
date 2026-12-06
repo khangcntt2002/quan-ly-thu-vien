@@ -1,6 +1,8 @@
 const Borrow = require('../models/borrow');
 const Book = require('../models/book');
 const mongoose = require('mongoose');
+const vietqr = require('../utils/vietqr');
+const qrImage = require('../utils/qrImage');
 
 const DAY = 86400000;
 const DEFAULT_DAILY_FEE = 5000;
@@ -61,6 +63,36 @@ exports.getPaymentPage = async (req, res) => {
   } catch (err) {
     console.error('Lỗi mở trang thanh toán:', err);
     res.status(500).render('error', { title: 'Lỗi thanh toán', message: 'Không thể tải trang thanh toán.' });
+  }
+};
+
+// GET /borrow/payment/qr.png – VietQR động điền sẵn phí mượn + nội dung MUONxxxxxx.
+exports.getQrImage = async (req, res) => {
+  try {
+    const { bookId, dueDate } = req.query;
+    if (!mongoose.isValidObjectId(bookId)) {
+      return res.status(400).render('error', { title: 'Thông tin không hợp lệ', message: 'Không tìm thấy sách cần mượn.' });
+    }
+    const parsedDueDate = parseDueDate(dueDate);
+    if (!parsedDueDate) {
+      return res.status(400).render('error', { title: 'Ngày trả không hợp lệ', message: 'Vui lòng quay lại và chọn ngày trả hợp lệ.' });
+    }
+    const book = await Book.findById(bookId).lean();
+    if (!book) return res.status(404).render('error', { title: 'Không tìm thấy sách', message: 'Cuốn sách này không còn tồn tại.' });
+
+    const dailyRentalFee = Number(book.dailyRentalFee) || DEFAULT_DAILY_FEE;
+    const paidDays = getPaidDays(parsedDueDate);
+    const totalAmount = paidDays * dailyRentalFee;
+
+    const payload = vietqr.buildVietQrPayload({
+      amount: totalAmount,
+      purpose: 'MUON' + String(book._id).slice(-6)
+    });
+    const buf = await qrImage.pngFromPayload(payload);
+    qrImage.sendImage(res, buf);
+  } catch (err) {
+    console.error('Lỗi tạo mã QR mượn sách:', err);
+    res.status(500).render('error', { title: 'Lỗi QR', message: 'Không tạo được mã thanh toán.' });
   }
 };
 

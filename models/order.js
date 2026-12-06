@@ -19,6 +19,15 @@ const orderSchema = new mongoose.Schema({
   total: { type: Number, required: true, min: 0 },
   // pending → confirmed → shipping → completed; cancelled khi bị hủy
   status: { type: String, enum: STATUSES, default: 'pending', index: true },
+  // paymentMethod: 'cod' = trả tiền mặt khi nhận hàng; 'bankqr' = chuyển khoản QR Techcombank
+  paymentMethod: {
+    type: String, enum: ['cod', 'bankqr'], default: 'cod', index: true
+  },
+  // paymentStatus: unpaid = chưa thu; paid = đã chuyển khoản / đã thu tiền
+  paymentStatus: {
+    type: String, enum: ['unpaid', 'paid'], default: 'unpaid'
+  },
+  paidAt: { type: Date, default: null },
   // Hủy đơn không xóa document: chỉ lưu thời điểm và người hủy
   cancelledAt: { type: Date, default: null },
   cancelledBy: { type: String, enum: ['user', 'admin', null], default: null }

@@ -34,6 +34,12 @@ block content
                         p.mb-1 Cập nhật: #{fmtDate(order.updatedAt)}
                         if order.cancelledAt
                             p.mb-0 Hủy lúc: #{fmtDate(order.cancelledAt)} (#{order.cancelledBy === 'admin' ? 'quản trị viên' : 'người mua'})
+                        h2.h6.text-secondary.mt-3 Thanh toán
+                        p.mb-1
+                            span.badge.fs-6(class=orderStatus.paymentStatusBadge(order.paymentStatus))= orderStatus.paymentStatusLabel(order.paymentStatus)
+                        p.mb-0.small.text-secondary= orderStatus.paymentMethodLabel(order.paymentMethod)
+                        if order.paidAt
+                            p.mb-0.small.text-secondary Ghi nhận lúc: #{fmtDate(order.paidAt)}
 
         .table-responsive
             table.table.align-middle
@@ -51,6 +57,20 @@ block content
                             td.text-center= item.qty
                             td.text-end #{(item.unitPrice * item.qty).toLocaleString('vi-VN')} đ
         p.fw-bold.text-end Tổng tiền: #{order.total.toLocaleString('vi-VN')} đ
+
+        if order.paymentMethod === 'bankqr'
+            .card.border-light.shadow-sm.rounded-4.mt-3
+                .card-body.d-flex.flex-wrap.gap-3.align-items-center
+                    img(src='/admin/orders/' + order._id + '/qr.png' data-qr-fallback="/images/qr-card.jpg" alt="QR động đã điền sẵn số tiền" style="height:112px;width:auto")
+                    div.small
+                        p.mb-1.fw-bold Techcombank – VO MINH PHUC – 1904 0064 6290 10
+                        p.mb-1 Số tiền cần đối chiếu: #{order.total.toLocaleString('vi-VN')} đ
+                        p.mb-0.text-secondary Nội dung chuyển khoản: DH#{String(order._id).slice(-6)}
+        if order.paymentStatus !== 'paid'
+            form(method="POST" action='/admin/orders/' + order._id + '/paid' class="mt-3" data-confirm="Xác nhận đã nhận đủ tiền của đơn này (đối chiếu sao kê QR hoặc thu COD khi giao)?")
+                button.btn.btn-success(type="submit")
+                    i.bi.bi-check-circle.me-1
+                    | Xác nhận đã thanh toán
 
         h2.h5.mt-4 Cập nhật trạng thái
         if nextStatuses.length

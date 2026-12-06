@@ -8,6 +8,8 @@ const Expense = require('../models/expense');
 const Order = require('../models/order');
 const Cart = require('../models/cart');
 const orderStatus = require('../utils/order-status');
+const vietqr = require('../utils/vietqr');
+const qrImage = require('../utils/qrImage');
 
 router.use(requireAuth, requireRole('admin'));
 
@@ -165,6 +167,28 @@ router.get('/orders', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// GET /admin/orders/:id/qr.png – mã QR động để admin đối chiếu số tiền khách cần chuyển.
+router.get('/orders/:id/qr.png', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(404).render('error', { status: 404, title: 'Không tìm thấy đơn hàng' });
+    }
+    const order = await Order.findById(req.params.id).select('total paymentMethod').lean();
+    if (!order) {
+      return res.status(404).render('error', { status: 404, title: 'Không tìm thấy đơn hàng' });
+    }
+    if (order.paymentMethod !== 'bankqr') {
+      return res.status(404).render('error', { status: 404, title: 'Đơn không dùng QR' });
+    }
+    const payload = vietqr.buildVietQrPayload({
+      amount: order.total,
+      purpose: 'DH' + String(order._id).slice(-6)
+    });
+    const buf = await qrImage.pngFromPayload(payload);
+    qrImage.sendImage(res, buf);
+  } catch (err) { next(err); }
+});
+
 router.get('/orders/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
@@ -205,6 +229,25 @@ router.post('/orders/:id/status', async (req, res, next) => {
       return res.status(409).render('error', {
         status: 409, title: 'Không thể đổi trạng thái',
         message: 'Đơn không tồn tại hoặc trạng thái hiện tại không cho phép chuyển sang bước này.'
+      });
+    }
+    return res.redirect(303, '/admin/orders/' + id);
+  } catch (err) { next(err); }
+});
+
+// Admin đối chiếu sao kê QR (hoặc thu tiền COD khi giao) rồi đánh dấu đã thanh toán.
+router.post('/orders/:id/paid', async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return res.status(400).render('error', { status: 400, title: 'Yêu cầu không hợp lệ' });
+    }
+    const updated = await Order.findByIdAndUpdate(id,
+      { $set: { paymentStatus: 'paid', paidAt: new Date() } },
+      { returnDocument: 'after' });
+    if (!updated) {
+      return res.status(404).render('error', {
+        status: 404, title: 'Không tìm thấy đơn hàng'
       });
     }
     return res.redirect(303, '/admin/orders/' + id);

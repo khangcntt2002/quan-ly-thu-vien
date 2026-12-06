@@ -8,6 +8,8 @@ block content
     p
         | Trạng thái:
         span.badge(class=orderStatus.badge(order.status))= orderStatus.label(order.status)
+        span.ms-2.badge(class=orderStatus.paymentStatusBadge(order.paymentStatus))= orderStatus.paymentStatusLabel(order.paymentStatus)
+        small.text-secondary.ms-2= orderStatus.paymentMethodLabel(order.paymentMethod)
     if order.status === 'cancelled' && order.cancelledAt
         p.text-secondary
             | Đã hủy lúc #{fmtDate(order.cancelledAt)}
@@ -30,6 +32,54 @@ block content
                         td= item.qty
                         td #{(item.unitPrice * item.qty).toLocaleString('vi-VN')} đ
     p.fw-bold Tổng tiền: #{order.total.toLocaleString('vi-VN')} đ
+
+    if order.paymentMethod === 'bankqr'
+        .card.border-primary-subtle.mb-3
+            .card-body
+                h2.h6.mb-3
+                    i.bi.bi-qr-code.me-1
+                    | Quét mã chuyển khoản (Techcombank – VietQR)
+                .row.g-3.align-items-center
+                    .col-md-auto.text-center
+                        img.img-fluid.rounded.border(src='/orders/' + order._id + '/qr.png' data-qr-fallback="/images/qr-card.jpg" alt="Mã QR VietQR đã điền sẵn số tiền" style="max-width:200px")
+                        small.d-block.text-secondary.mt-1 Quét mã là app tự hiện sẵn số tiền
+                    .col-md
+                        table.table.table-sm.table-borderless.mb-2
+                            tbody
+                                tr
+                                    th Ngân hàng
+                                    td Techcombank (VietQR / Napas247)
+                                tr
+                                    th Chủ tài khoản
+                                    td VO MINH PHUC
+                                tr
+                                    th Số tài khoản
+                                    td 1904 0064 6290 10
+                                tr
+                                    th Số tiền chuyển
+                                    td.fw-bold.text-danger= order.total.toLocaleString('vi-VN') + ' đ'
+                                tr
+                                    th Nội dung chuyển khoản
+                                    td= 'DH' + String(order._id).slice(-6)
+                        if order.paymentStatus === 'unpaid'
+                            form(method="POST" action='/orders/' + order._id + '/paid' data-confirm="Xác nhận bạn đã chuyển khoản đúng số tiền? Admin sẽ đối chiếu trước khi giao hàng.")
+                                button.btn.btn-success(type="submit")
+                                    i.bi.bi-check-circle.me-1
+                                    | Tôi đã chuyển khoản
+                            small.text-secondary.d-block.mt-2 Sau khi chuyển khoản, bấm nút trên; admin đối chiếu sao kê rồi mới xác nhận giao hàng.
+                        else
+                            .alert.alert-success.d-flex.align-items-center.mb-0
+                                i.bi.bi-check-circle-fill.me-2
+                                div
+                                    | Đã ghi nhận “đã thanh toán”
+                                    if order.paidAt
+                                        | lúc #{fmtDate(order.paidAt)}
+                                    | . Chờ admin đối chiếu và giao hàng.
+    else
+        .alert.alert-light.mb-3
+            i.bi.bi-cash-coin.me-2
+            | Thanh toán tiền mặt khi nhận hàng (COD). Sau khi đặt, admin kiểm duyệt xác nhận rồi giao đến địa chỉ của bạn.
+
     if order.status === 'pending'
         p Đơn đang chờ xử lý. Chức năng này chưa thu tiền hoặc trừ tồn kho.
     .d-flex.flex-wrap.gap-2

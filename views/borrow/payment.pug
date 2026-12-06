@@ -31,6 +31,28 @@ block content
                     th Tổng thanh toán
                     td.text-end
                       strong.fs-4.text-primary= totalAmount.toLocaleString('vi-VN') + ' ₫'
+            // ===== Thêm mới: QR VietQR động điền sẵn phí mượn (không sửa form bên dưới) =====
+            .card.border-primary-subtle.mb-3
+              .card-body.text-center
+                h3.h6.mb-2
+                  i.bi.bi-qr-code.me-1
+                  | Quét mã chuyển khoản – Techcombank VietQR
+                img.img-fluid(src='/borrow/payment/qr.png?bookId=' + book._id + '&dueDate=' + dueDateInput data-qr-fallback="/images/qr-card.jpg" alt='Mã QR VietQR đã điền sẵn phí mượn' style='max-width:210px')
+                table.table.table-sm.table-borderless.text-start.mt-2.mb-2
+                  tbody
+                    tr
+                      th Ngân hàng / Chủ TK
+                      td Techcombank – VO MINH PHUC
+                    tr
+                      th Số tài khoản
+                      td 1904 0064 6290 10
+                    tr
+                      th Số tiền chuyển
+                      td.fw-bold.text-danger= totalAmount.toLocaleString('vi-VN') + ' ₫'
+                    tr
+                      th Nội dung CK
+                      td= 'MUON' + String(book._id).slice(-6)
+                p.small.text-secondary.mb-0 Mã QR đã điền sẵn số tiền; quét bằng app ngân hàng rồi bấm nút bên dưới.
             form(action='/borrow/payment/confirm' method='post' data-confirm='Xác nhận thanh toán mô phỏng và mượn sách?')
               input(type='hidden' name='bookId' value=book._id)
               input(type='hidden' name='dueDate' value=dueDateInput)

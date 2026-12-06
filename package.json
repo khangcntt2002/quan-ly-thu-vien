@@ -28,6 +28,7 @@
     "multer": "^2.4.0",
     "mysql2": "^3.24.6",
     "nodemailer": "^7.0.13",
+    "qrcode": "^1.5.4",
     "pug": "^3.0.4"
   },
   "devDependencies": {

@@ -1,0 +1,149 @@
+extends ../layout
+
+block content
+    - const fmtDate = d => new Date(d).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+    - const totalStock = books.reduce((sum, b) => sum + (b.stock || 0), 0)
+    .py-3.py-md-4
+        nav.mb-4(aria-label="Đường dẫn")
+            ol.breadcrumb
+                li.breadcrumb-item
+                    a(href="/admin") Quản trị
+                li.breadcrumb-item.active(aria-current="page") Kho sách
+        .d-flex.justify-content-between.align-items-center.mb-3
+            h1.h3.mb-0 Quản lý kho sách
+            a.btn.btn-outline-secondary(href="/admin")
+                i.bi.bi-arrow-left.me-1
+                | Bảng điều khiển
+
+        if notice === 'imported'
+            .alert.alert-success(role="status") Đã ghi nhận nhập kho.
+        else if notice === 'exported'
+            .alert.alert-success(role="status") Đã ghi nhận xuất kho.
+        if error
+            .alert.alert-danger(role="alert")= error
+
+        .row.g-3.mb-4
+            .col-6.col-lg-3
+                .card.admin-stat-card.h-100
+                    .card-body.p-3
+                        p.mb-2 📥 Tổng nhập
+                        h2.h3.mb-0= totals.import.toLocaleString('vi-VN')
+            .col-6.col-lg-3
+                .card.admin-stat-card.h-100
+                    .card-body.p-3
+                        p.mb-2 📤 Tổng xuất
+                        h2.h3.mb-0= totals.export.toLocaleString('vi-VN')
+            .col-6.col-lg-3
+                .card.admin-stat-card.h-100
+                    .card-body.p-3
+                        p.mb-2 📚 Đầu sách
+                        h2.h3.mb-0= books.length
+            .col-6.col-lg-3
+                .card.admin-stat-card.h-100
+                    .card-body.p-3
+                        p.mb-2 📦 Tổng tồn kho
+                        h2.h3.mb-0= totalStock.toLocaleString('vi-VN')
+
+        .row.g-3
+            .col-lg-5
+                .card.border-0.shadow-sm.rounded-4.mb-4
+                    .card-body
+                        h2.h5.mb-3 Nhập / xuất kho
+                        if books.length === 0
+                            p.text-secondary.mb-0 Chưa có sách trong thư viện.
+                        else
+                            form.mb-4(method="POST" action="/admin/kho/import")
+                                h6.text-success.mb-2
+                                    i.bi.bi-box-arrow-down.me-1
+                                    | Nhập kho (tăng tồn)
+                                .mb-2
+                                    label.form-label.mb-1 Sách
+                                    select.form-select(name="bookId" required)
+                                        each b in books
+                                            option(value=b._id)= b.title + ' (tồn: ' + (b.stock || 0) + ')'
+                                .row.g-2.mb-2
+                                    .col-5
+                                        label.form-label.mb-1 Số lượng
+                                        input.form-control(type="number" name="quantity" min="1" max="100000" required)
+                                    .col-7
+                                        label.form-label.mb-1 Ghi chú
+                                        input.form-control(type="text" name="note" maxlength="200" placeholder="VD: nhập NXB, kiểm kê...")
+                                button.btn.btn-success(type="submit")
+                                    i.bi.bi-check-circle.me-1
+                                    | Ghi nhận nhập kho
+                            form(method="POST" action="/admin/kho/export" data-confirm="Xác nhận xuất kho cho sách đã chọn?")
+                                h6.text-danger.mb-2
+                                    i.bi.bi-box-arrow-up.me-1
+                                    | Xuất kho (giảm tồn)
+                                .mb-2
+                                    label.form-label.mb-1 Sách
+                                    select.form-select(name="bookId" required)
+                                        each b in books
+                                            option(value=b._id)= b.title + ' (tồn: ' + (b.stock || 0) + ')'
+                                .row.g-2.mb-2
+                                    .col-5
+                                        label.form-label.mb-1 Số lượng
+                                        input.form-control(type="number" name="quantity" min="1" max="100000" required)
+                                    .col-7
+                                        label.form-label.mb-1 Ghi chú
+                                        input.form-control(type="text" name="note" maxlength="200" placeholder="VD: bán, hỏng, thất lạc...")
+                                button.btn.btn-outline-danger(type="submit")
+                                    i.bi.bi-check-circle.me-1
+                                    | Ghi nhận xuất kho
+
+            .col-lg-7
+                .card.border-0.shadow-sm.rounded-4.mb-4
+                    .card-body
+                        h2.h5.mb-3 Tồn kho hiện tại
+                        if books.length === 0
+                            p.text-secondary.mb-0 Chưa có sách.
+                        else
+                            .table-responsive
+                                table.table.table-sm.align-middle
+                                    thead.table-light
+                                        tr
+                                            th Sách
+                                            th.text-end Giá
+                                            th.text-center Tồn
+                                    tbody
+                                        each b in books
+                                            tr
+                                                td= b.title
+                                                td.text-end= (b.price || 0).toLocaleString('vi-VN') + ' đ'
+                                                td.text-center
+                                                    if (b.stock || 0) === 0
+                                                        span.badge.bg-danger Hết
+                                                    else if (b.stock || 0) < 5
+                                                        span.badge.bg-warning.text-dark= b.stock
+                                                    else
+                                                        span.badge.bg-success= b.stock
+
+        .card.border-0.shadow-sm.rounded-4
+            .card-body
+                h2.h5.mb-3 Lịch sử nhập/xuất
+                if movements.length === 0
+                    p.text-secondary.mb-0 Chưa có phiếu kho nào.
+                else
+                    .table-responsive
+                        table.table.table-sm.align-middle
+                            thead.table-light
+                                tr
+                                    th Thời gian
+                                    th Loại
+                                    th Sách
+                                    th.text-center SL
+                                    th Người tạo
+                                    th Ghi chú
+                            tbody
+                                each m in movements
+                                    tr
+                                        td.small= fmtDate(m.createdAt)
+                                        td
+                                            if m.type === 'import'
+                                                span.badge.bg-success Nhập
+                                            else
+                                                span.badge.bg-danger Xuất
+                                        td= m.book ? m.book.title : 'Sách đã xóa'
+                                        td.text-center= m.quantity
+                                        td.small= m.user ? m.user.name : '—'
+                                        td.small.text-secondary= m.note || '—'

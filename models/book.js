@@ -76,6 +76,13 @@ const bookSchema = new mongoose.Schema({
         default: 5000
     },
 
+    // ===== Thêm mới: số lượng tồn kho, cập nhật qua trang Quản lý kho =====
+    stock: {
+        type: Number,
+        min: 0,
+        default: 0
+    },
+
     // Mã ảnh Cloudinary
     imagePublicId: {
         type: String,

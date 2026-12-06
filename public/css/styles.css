@@ -434,6 +434,23 @@ a:hover {
     box-shadow: 0 6px 14px rgba(139, 90, 43, 0.25);
     color: #FFF8DC !important;
 }
+.book-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #f7ead8;
+    color: #8b4513;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 10px 0 16px;
+}
+.book-stock i {
+    color: #b45d1c;
+}
+.book-stock strong {
+    color: #b45d1c;
+}
 
 /* ===== 6. TRANG GIỚI THIỆU ===== */
 body .team-avatar {

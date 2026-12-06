@@ -23,5 +23,6 @@ block content
                                     p.mb-0.small.text-muted
                                         | #{fmtDate(order.createdAt)} · #{order.total.toLocaleString('vi-VN')} đ ·
                                         span.ms-2.badge(class=orderStatus.badge(order.status))= orderStatus.label(order.status)
+                                        span.ms-1.badge(class=orderStatus.paymentStatusBadge(order.paymentStatus))= orderStatus.paymentStatusLabel(order.paymentStatus)
                     else
                         p.text-center.py-3 Bạn chưa có đơn hàng nào.

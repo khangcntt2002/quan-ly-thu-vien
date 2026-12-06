@@ -16,6 +16,15 @@ mixin bookCard(book, index = 0)
             h3.book-title(id='book-title-' + book._id)= book.title
             p.book-author= book.author
             p.book-description= book.description
+            
+            // === ✅ Thêm hiển thị tồn kho ===
+            .book-stock
+                i.bi.bi-box-seam(aria-hidden="true")
+                span
+                    | Tồn kho: 
+                    strong= book.stock || 0
+                    |  cuốn
+            
             a.book-link(
                 id='book-link-' + book._id
                 href='/book/' + encodeURIComponent(book._id)

@@ -54,6 +54,27 @@ block content
                             form(method="POST" action="/orders")
                                 input(type="hidden" name="requestId" value=requestId)
                                 input(type="hidden" name="items" value=itemsJSON)
+
+                                fieldset.mb-3
+                                    legend.form-label.fw-bold.mb-2 Phương thức thanh toán
+                                    div.form-check.mb-2
+                                        input.form-check-input(type="radio" name="paymentMethod" id="pm-cod" value="cod" checked)
+                                        label.form-check-label(for="pm-cod")
+                                            strong Thanh toán khi nhận hàng (COD)
+                                            small.d-block.text-secondary Đặt hàng → admin kiểm duyệt xác nhận → giao hàng; trả tiền mặt khi nhận sách.
+                                    div.form-check
+                                        input.form-check-input(type="radio" name="paymentMethod" id="pm-qr" value="bankqr")
+                                        label.form-check-label(for="pm-qr")
+                                            strong Chuyển khoản QR – Techcombank
+                                            small.d-block.text-secondary Quét mã chuyển khoản trước; admin đối chiếu sao kê rồi giao hàng.
+                                    .d-flex.flex-wrap.align-items-center.gap-3.mt-2.p-2.border.rounded.bg-light
+                                        img(src="/images/qr-card.jpg" alt="Mã VietQR Techcombank" style="height:118px;width:auto")
+                                        div.small.text-secondary
+                                            p.mb-1.fw-bold.text-dark Tài khoản nhận tiền (áp dụng cho phương thức QR)
+                                            p.mb-0 Techcombank – VO MINH PHUC
+                                            p.mb-0 Số tài khoản: 1904 0064 6290 10
+                                            p.mb-0 Ở trang đơn hàng, mã QR được tạo riêng và điền sẵn đúng số tiền.
+
                                 label.form-label Địa chỉ nhận sách
                                 textarea.form-control.mb-3(name="address" minlength="5" maxlength="300" required)
                                 button.btn.btn-primary(type="submit") Xác nhận đặt hàng

@@ -21,6 +21,7 @@ block content
                             th Ngày đặt
                             th.text-end Tổng tiền
                             th Trạng thái
+                            th Thanh toán
                             th
                     tbody
                         each order in orders
@@ -36,5 +37,8 @@ block content
                                 td.text-end #{order.total.toLocaleString('vi-VN')} đ
                                 td
                                     span.badge(class=orderStatus.badge(order.status))= orderStatus.label(order.status)
+                                td
+                                    span.badge(class=orderStatus.paymentStatusBadge(order.paymentStatus))= orderStatus.paymentStatusLabel(order.paymentStatus)
+                                    div.small.text-secondary= order.paymentMethod === 'bankqr' ? 'QR Techcombank' : 'COD'
                                 td
                                     a.btn.btn-sm.btn-outline-primary(href='/admin/orders/' + order._id) Chi tiết
