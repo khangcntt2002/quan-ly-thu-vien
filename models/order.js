@@ -16,6 +16,11 @@ const orderSchema = new mongoose.Schema({
     unitPrice: { type: Number, required: true, min: 0 },
     qty: { type: Number, required: true, min: 1, max: 10 }
   }],
+  // Phí vận chuyển được máy chủ tính theo tuyến đường thực tế từ cửa hàng.
+  subtotal: { type: Number, min: 0, default: 0 },
+  shippingDistanceKm: { type: Number, min: 0, default: 0 },
+  shippingRate: { type: Number, min: 0, default: 5000 },
+  shippingFee: { type: Number, min: 0, default: 0 },
   total: { type: Number, required: true, min: 0 },
   // pending → confirmed → shipping → completed; cancelled khi bị hủy
   status: { type: String, enum: STATUSES, default: 'pending', index: true },

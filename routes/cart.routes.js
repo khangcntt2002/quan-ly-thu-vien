@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const Book = require('../models/book');
 const cart = require('../utils/cart');
 const { requireAuth, requireSameOrigin } = require('../middlewares/auth');
+const shipping = require('../services/shipping.service');
 
 // Mọi thao tác giỏ đều cần đăng nhập; giỏ luôn tìm theo req.user._id
 // nên người dùng chỉ đọc/sửa được giỏ của chính mình.
@@ -20,6 +21,16 @@ const NOTICES = {
   removed: 'Đã xóa sách khỏi giỏ.',
   cleared: 'Đã xóa toàn bộ giỏ hàng.'
 };
+
+// GET /cart/shipping-quote?address=... – báo phí ship để cập nhật ngay trên giỏ.
+router.get('/shipping-quote', async (req, res) => {
+  try {
+    const quote = await shipping.calculateShipping(req.query.address);
+    return res.json({ success: true, ...quote });
+  } catch (err) {
+    return res.status(422).json({ success: false, message: err.message || 'Không tính được phí vận chuyển.' });
+  }
+});
 
 // GET /cart – xem giỏ; giá và tổng tiền tính trên server từ Book
 router.get('/', async (req, res) => {

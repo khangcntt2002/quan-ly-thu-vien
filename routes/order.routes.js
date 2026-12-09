@@ -6,6 +6,7 @@ const Order = require('../models/order');
 const cart = require('../utils/cart');
 const vietqr = require('../utils/vietqr');
 const qrImage = require('../utils/qrImage');
+const shipping = require('../services/shipping.service');
 const { requireAuth, requireSameOrigin } = require('../middlewares/auth');
 
 router.use(requireAuth);
@@ -71,8 +72,14 @@ router.post('/', requireSameOrigin, async (req, res) => {
     ? req.body.paymentMethod : 'cod';
   const rows = cart.parseItems(items);
   if (!rows.length) cart.invalid('Giỏ hàng đang trống.');
+  let shippingQuote;
+  try {
+    shippingQuote = await shipping.calculateShipping(address.trim());
+  } catch (err) {
+    return res.status(422).render('error', { status: 422, title: 'Không tính được phí vận chuyển', message: err.message || 'Vui lòng kiểm tra lại địa chỉ nhận sách.' });
+  }
   const fingerprint = createHash('sha256').update(JSON.stringify({
-    rows, address: address.trim()
+    rows, address: address.trim(), distanceKm: shippingQuote.distanceKm, shippingFee: shippingQuote.shippingFee
   })).digest('hex');
   const filter = { user: req.user._id, requestId };
 
@@ -109,13 +116,17 @@ router.post('/', requireSameOrigin, async (req, res) => {
     return { book: book._id, title: book.title,
       unitPrice: book.price, qty: item.qty };
   });
-  const total = snapshot.reduce((sum, x) => sum + x.unitPrice * x.qty, 0);
+  const subtotal = snapshot.reduce((sum, x) => sum + x.unitPrice * x.qty, 0);
+  const shippingFee = shippingQuote.shippingFee;
+  const total = subtotal + shippingFee;
   if (!Number.isSafeInteger(total)) cart.invalid('Tổng tiền không hợp lệ.');
 
   let order;
   try {
     order = await Order.create({ ...filter, fingerprint,
-      address: address.trim(), items: snapshot, total });
+      address: address.trim(), items: snapshot, subtotal,
+      shippingDistanceKm: shippingQuote.distanceKm,
+      shippingRate: shippingQuote.ratePerKm, shippingFee, total });
   } catch (err) {
     // 2 request đồng thời: unique index chặn bản thứ 2 => trả về đơn đã tạo
     if (err.code !== 11000) throw err;

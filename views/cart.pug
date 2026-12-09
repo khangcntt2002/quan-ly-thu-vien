@@ -76,8 +76,21 @@ block content
                                             p.mb-0 Ở trang đơn hàng, mã QR được tạo riêng và điền sẵn đúng số tiền.
 
                                 label.form-label Địa chỉ nhận sách
-                                textarea.form-control.mb-3(name="address" minlength="5" maxlength="300" required)
-                                button.btn.btn-primary(type="submit") Xác nhận đặt hàng
+                                textarea#shipping-address.form-control.mb-2(name="address" minlength="5" maxlength="300" required placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố")
+                                p.small.text-secondary.mb-2 Điểm xuất phát: 274 Nguyễn Văn Lượng, Gò Vấp, TP.HCM. Phí vận chuyển: 5.000 đ/km theo tuyến đường.
+                                .border.rounded-3.p-3.mb-3.bg-light#shipping-summary(aria-live="polite")
+                                    .d-flex.justify-content-between
+                                        span Khoảng cách giao hàng
+                                        strong#shipping-distance Chưa tính
+                                    .d-flex.justify-content-between
+                                        span Phí vận chuyển
+                                        strong#shipping-fee Chưa tính
+                                    .d-flex.justify-content-between.mt-2.pt-2.border-top
+                                        span.fw-bold Tổng thanh toán dự kiến
+                                        strong#shipping-total(data-subtotal=total)= total.toLocaleString('vi-VN') + ' đ'
+                                p#shipping-message.small.text-danger(role="status") Nhập địa chỉ để hệ thống tự tính phí vận chuyển.
+                                button#checkout-submit.btn.btn-primary(type="submit" disabled) Xác nhận đặt hàng
+                            script(src="/js/shipping-estimate.js" defer)
                         else
                             p.text-danger Xóa sách không còn bán hoặc kiểm tra lại giá trước khi đặt.
                     else
