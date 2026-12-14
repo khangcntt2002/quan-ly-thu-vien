@@ -113,7 +113,9 @@ exports.getBookPage = async (req, res) => {
         }
 
         const books = await Book.find(filter)
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1 })
+            .limit(200)
+            .lean();
 
         res.render("books", {
             title: selectedCategory || "Danh sách sách",
@@ -261,7 +263,7 @@ exports.searchBooks = async (req, res) => {
     // Escape ký tự đặc biệt để từ khóa không bị hiểu thành regex
     const pattern = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = { $regex: pattern, $options: "i" };
-    const books = await Book.find({ $or: [{ title: regex }, { author: regex }] });
+    const books = await Book.find({ $or: [{ title: regex }, { author: regex }] }).limit(100).lean();
     res.render("books", { title: "Tìm sách", activePage: "books", books, q: keyword, user: req.user });
   } catch (err) {
     res.status(500).json({ message: err.message });

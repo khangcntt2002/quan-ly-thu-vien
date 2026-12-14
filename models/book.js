@@ -92,4 +92,8 @@ const bookSchema = new mongoose.Schema({
     timestamps: true // ✅ Tự tạo trường createdAt & updatedAt
 });
 
+// Index phục vụ sắp xếp/lọc ở trang chủ và danh sách sách.
+bookSchema.index({ createdAt: -1 });
+bookSchema.index({ menuCategory: 1, createdAt: -1 });
+
 module.exports = mongoose.model('Book', bookSchema);

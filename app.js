@@ -19,10 +19,19 @@ const { loadUser } = require('./middlewares/auth');
 const orderStatus = require('./utils/order-status');
 
 // Kết nối MongoDB. Server vẫn khởi động để báo lỗi cấu hình rõ ràng trong terminal.
+// Cache kết nối trên global để các lần gọi serverless (Vercel) sau tái sử dụng, không kết nối lại.
 if (process.env.MONGO_URI) {
-  mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log('✅ Connected to MongoDB'))
-    .catch((err) => console.error('❌ Error connecting to MongoDB:', err.message));
+  if (!global.__mongoPromise) {
+    global.__mongoPromise = mongoose.connect(process.env.MONGO_URI, {
+      maxPoolSize: 5,
+      serverSelectionTimeoutMS: 8000
+    })
+      .then((m) => { console.log('✅ Connected to MongoDB'); return m; })
+      .catch((err) => {
+        global.__mongoPromise = null; // cho phép thử lại ở request sau
+        console.error('❌ Error connecting to MongoDB:', err.message);
+      });
+  }
 } else {
   console.warn('⚠️ Chưa cấu hình MONGO_URI trong file .env');
 }
@@ -33,7 +42,8 @@ app.locals.orderStatus = orderStatus;
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(express.json({ limit: '10mb' }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
+// Cache file tĩnh 7 ngày (ảnh/css/js) để lần truy cập sau tải nhanh hơn.
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.use(morgan('dev'));
 app.use(helmet({
   // Mặc định của helmet là no-referrer: khi đó trình duyệt gửi "Origin: null" cho form POST cùng trang

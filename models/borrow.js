@@ -18,4 +18,8 @@ const borrowSchema = new mongoose.Schema({
   status: { type: String, enum: ['borrowing', 'returned', 'overdue'], default: 'borrowing' }
 }, { timestamps: true });
 
+// Index cho các truy vấn theo người mượn, sách và trạng thái.
+borrowSchema.index({ user: 1, status: 1 });
+borrowSchema.index({ book: 1, status: 1 });
+
 module.exports = mongoose.model('Borrow', borrowSchema);
