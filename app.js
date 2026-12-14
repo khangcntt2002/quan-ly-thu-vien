@@ -12,26 +12,20 @@ if (process.env.DNS_SERVERS) {
 
 const app = express();
 const mongoose = require('mongoose');
+// Không xếp hàng truy vấn khi chưa có kết nối: mọi request đều chờ connectDB() bên dưới,
+// nếu kết nối hỏng thì báo lỗi ngay thay vì treo 10 giây. Đặt trước khi nạp model.
+mongoose.set('bufferCommands', false);
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const helmet = require('helmet');
 const { loadUser } = require('./middlewares/auth');
 const orderStatus = require('./utils/order-status');
+const connectDB = require('./config/db');
+const Book = require('./models/book');
 
-// Kết nối MongoDB. Server vẫn khởi động để báo lỗi cấu hình rõ ràng trong terminal.
-// Cache kết nối trên global để các lần gọi serverless (Vercel) sau tái sử dụng, không kết nối lại.
+// Kết nối MongoDB ngay khi khởi động (không chặn); request sẽ chờ kết nối này.
 if (process.env.MONGO_URI) {
-  if (!global.__mongoPromise) {
-    global.__mongoPromise = mongoose.connect(process.env.MONGO_URI, {
-      maxPoolSize: 5,
-      serverSelectionTimeoutMS: 8000
-    })
-      .then((m) => { console.log('✅ Connected to MongoDB'); return m; })
-      .catch((err) => {
-        global.__mongoPromise = null; // cho phép thử lại ở request sau
-        console.error('❌ Error connecting to MongoDB:', err.message);
-      });
-  }
+  connectDB().catch(() => { /* đã ghi log trong connectDB */ });
 } else {
   console.warn('⚠️ Chưa cấu hình MONGO_URI trong file .env');
 }
@@ -39,8 +33,9 @@ if (process.env.MONGO_URI) {
 // Dùng chung trong mọi view (nhãn và màu trạng thái đơn hàng).
 app.locals.orderStatus = orderStatus;
 
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-app.use(express.json({ limit: '10mb' }));
+// Form và API chỉ gửi chữ; ảnh bìa đi qua multer nên không cần giới hạn lớn.
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 // Cache file tĩnh 7 ngày (ảnh/css/js) để lần truy cập sau tải nhanh hơn.
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
@@ -62,6 +57,15 @@ app.use(helmet({
     }
   }
 }));
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    err.status = 503;
+    return next(err);
+  }
+});
 app.use(loadUser);
 
 app.set('view engine', 'pug');
@@ -84,7 +88,6 @@ app.use('/api/v1', require('./routes/api'));
 // Trang chủ và trang giới thiệu.
 app.get('/', async (req, res) => {
   try {
-    const Book = require('./models/book');
     const featuredBooks = await Book.find().sort({ createdAt: -1 }).limit(4).lean();
     return res.render('index', {
       title: 'Trang chủ',

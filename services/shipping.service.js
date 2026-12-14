@@ -1,14 +1,33 @@
+const ShippingQuote = require('../models/shippingQuote');
+
 const ORIGIN_ADDRESS = '274 Nguyễn Văn Lượng, Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam';
+// Toạ độ cửa hàng cố định (trước đây phải tra bản đồ lại sau mỗi lần function khởi động).
+// Có thể ghi đè bằng SHOP_LAT / SHOP_LON trong biến môi trường.
+const ORIGIN = {
+  lat: Number(process.env.SHOP_LAT) || 10.8386451,
+  lon: Number(process.env.SHOP_LON) || 106.67266
+};
 const RATE_PER_KM = 5000;
-const geocodeCache = new Map();
+
+// Giới hạn thời gian để một request tính phí không bao giờ treo quá lâu.
+const LOOKUP_TIMEOUT_MS = 4000;   // mỗi lần gọi dịch vụ bản đồ
+const GEOCODE_BUDGET_MS = 9000;   // tổng thời gian tìm toạ độ một địa chỉ
+const ROUTE_TIMEOUT_MS = 6000;    // gọi OSRM tính quãng đường
+
+const USER_AGENT = 'PhucKhangBookstore/1.2 (shipping distance calculation)';
+const memoryCache = new Map(); // cache nhanh trong instance, cache chính nằm ở MongoDB
 let lastNominatimAt = 0;
 
 function unique(values) {
   return [...new Set(values.map(x => String(x || '').replace(/\s+/g, ' ').trim()).filter(Boolean))];
 }
 
-// Thử nhiều cách viết địa chỉ vì người dùng thường nhập tên phường/tỉnh
-// theo cách viết tắt; không yêu cầu địa chỉ phải khớp nguyên văn.
+function cacheKey(address) {
+  return String(address).replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi-VN');
+}
+
+// Thử vài cách viết địa chỉ vì người dùng thường nhập tên phường/tỉnh viết tắt.
+// Chỉ giữ tối đa 3 biến thể để không gọi dịch vụ bản đồ quá nhiều lần.
 function addressVariants(address) {
   const original = String(address).trim();
   const expanded = original
@@ -18,12 +37,7 @@ function addressVariants(address) {
     .replace(/\bP\.?\s*/gi, 'Phường ')
     .replace(/\bTX\.?\s*/gi, 'Thị xã ')
     .replace(/\bTP\.?\s*/gi, 'Thành phố ');
-  const variants = [
-    original,
-    expanded,
-    `${expanded}, Việt Nam`,
-    `${original}, Việt Nam`
-  ];
+  const variants = [original, `${expanded}, Việt Nam`];
 
   // Nếu không tìm được số nhà/ngõ, thử phần địa chỉ cấp đường/khu phố/phường.
   // Tọa độ khi đó là vị trí gần đúng của khu vực, không phải số nhà cụ thể.
@@ -31,25 +45,22 @@ function addressVariants(address) {
   if (parts.length >= 3) {
     variants.push(parts.slice(1).join(', ') + ', Việt Nam');
   }
-  return unique(variants);
+  return unique(variants).slice(0, 3);
 }
 
 async function nominatimSearch(query) {
+  // Chính sách Nominatim: tối đa 1 yêu cầu/giây.
   const wait = Math.max(0, 1100 - (Date.now() - lastNominatimAt));
   if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+  lastNominatimAt = Date.now();
   const url = new URL('https://nominatim.openstreetmap.org/search');
   url.search = new URLSearchParams({
-    q: query, format: 'jsonv2', limit: '1', countrycodes: 'vn',
-    addressdetails: '1'
+    q: query, format: 'jsonv2', limit: '1', countrycodes: 'vn'
   });
   const response = await fetch(url, {
-    headers: {
-      'User-Agent': 'PhucKhangBookstore/1.1 (shipping distance calculation)',
-      'Accept-Language': 'vi,en'
-    },
-    signal: AbortSignal.timeout(12000)
+    headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'vi,en' },
+    signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS)
   });
-  lastNominatimAt = Date.now();
   if (!response.ok) throw new Error('Dịch vụ tìm địa chỉ OpenStreetMap đang bận.');
   const data = await response.json();
   if (!Array.isArray(data) || !data.length) return null;
@@ -61,8 +72,8 @@ async function photonSearch(query) {
   const url = new URL('https://photon.komoot.io/api/');
   url.search = new URLSearchParams({ q: query, limit: '1', lang: 'en' });
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'PhucKhangBookstore/1.1 (shipping distance calculation)' },
-    signal: AbortSignal.timeout(12000)
+    headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS)
   });
   if (!response.ok) throw new Error('Dịch vụ tìm địa chỉ dự phòng đang bận.');
   const data = await response.json();
@@ -73,31 +84,20 @@ async function photonSearch(query) {
 }
 
 async function geocode(address) {
-  const key = address.trim().toLocaleLowerCase('vi-VN');
-  if (geocodeCache.has(key)) return geocodeCache.get(key);
-
+  const deadline = Date.now() + GEOCODE_BUDGET_MS;
   const variants = addressVariants(address);
-  for (const query of variants) {
-    try {
-      const point = await nominatimSearch(query);
-      if (point) {
-        geocodeCache.set(key, point);
-        return point;
-      }
-    } catch (err) {
-      // Tiếp tục thử nhà cung cấp/biến thể khác.
-    }
-  }
 
+  // Với mỗi biến thể: thử Nominatim, lỗi/không thấy thì thử ngay Photon.
+  // Hết thời gian cho phép thì dừng, không thử tiếp.
   for (const query of variants) {
-    try {
-      const point = await photonSearch(query);
-      if (point) {
-        geocodeCache.set(key, point);
-        return point;
+    for (const search of [nominatimSearch, photonSearch]) {
+      if (Date.now() >= deadline) break;
+      try {
+        const point = await search(query);
+        if (point) return point;
+      } catch {
+        // Thử nhà cung cấp/biến thể khác.
       }
-    } catch (err) {
-      // Báo lỗi chung bên dưới nếu cả hai dịch vụ đều không tìm được.
     }
   }
 
@@ -107,34 +107,62 @@ async function geocode(address) {
   );
 }
 
-let originPromise;
-async function getOrigin() {
-  if (!originPromise) originPromise = geocode(ORIGIN_ADDRESS).catch(err => {
-    originPromise = null;
-    throw err;
-  });
-  return originPromise;
-}
-
-async function calculateShipping(address) {
-  if (typeof address !== 'string' || address.trim().length < 5 || address.trim().length > 300) {
-    throw new Error('Vui lòng nhập địa chỉ nhận sách đầy đủ.');
-  }
-
-  const origin = await getOrigin();
-  const destination = await geocode(address.trim());
-  const url = `https://router.project-osrm.org/route/v1/driving/${origin.lon},${origin.lat};${destination.lon},${destination.lat}?overview=false`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+async function routeDistanceKm(destination) {
+  const url = `https://router.project-osrm.org/route/v1/driving/${ORIGIN.lon},${ORIGIN.lat};${destination.lon},${destination.lat}?overview=false`;
+  const response = await fetch(url, { signal: AbortSignal.timeout(ROUTE_TIMEOUT_MS) });
   if (!response.ok) throw new Error('Không thể tính tuyến đường giao hàng lúc này.');
   const data = await response.json();
   const meters = data?.routes?.[0]?.distance;
   if (!Number.isFinite(meters) || meters <= 0) {
     throw new Error('Không tìm được tuyến đường phù hợp đến địa chỉ này.');
   }
+  return Math.round((meters / 1000) * 10) / 10;
+}
 
-  const distanceKm = Math.round((meters / 1000) * 10) / 10;
-  const shippingFee = Math.round(distanceKm * RATE_PER_KM);
-  return { originAddress: ORIGIN_ADDRESS, distanceKm, ratePerKm: RATE_PER_KM, shippingFee };
+function toQuote(distanceKm) {
+  return {
+    originAddress: ORIGIN_ADDRESS,
+    distanceKm,
+    ratePerKm: RATE_PER_KM,
+    shippingFee: Math.round(distanceKm * RATE_PER_KM)
+  };
+}
+
+async function calculateShipping(address) {
+  if (typeof address !== 'string' || address.trim().length < 5 || address.trim().length > 300) {
+    throw new Error('Vui lòng nhập địa chỉ nhận sách đầy đủ.');
+  }
+  const key = cacheKey(address);
+
+  // 1) Cache trong instance, 2) cache MongoDB dùng chung: giỏ hàng và đặt hàng
+  // cùng một địa chỉ chỉ phải gọi dịch vụ bản đồ một lần.
+  if (memoryCache.has(key)) return toQuote(memoryCache.get(key));
+  try {
+    const saved = await ShippingQuote.findOne({ key }).lean();
+    if (saved) {
+      memoryCache.set(key, saved.distanceKm);
+      return toQuote(saved.distanceKm);
+    }
+  } catch (err) {
+    console.error('Không đọc được cache phí ship:', err.message);
+  }
+
+  const destination = await geocode(address.trim());
+  const distanceKm = await routeDistanceKm(destination);
+
+  memoryCache.set(key, distanceKm);
+  // Phải await: trên Vercel, function có thể bị dừng ngay sau khi trả response.
+  try {
+    await ShippingQuote.updateOne(
+      { key },
+      { $set: { distanceKm, createdAt: new Date() } },
+      { upsert: true }
+    );
+  } catch (err) {
+    console.error('Không lưu được cache phí ship:', err.message);
+  }
+
+  return toQuote(distanceKm);
 }
 
 module.exports = { calculateShipping, ORIGIN_ADDRESS, RATE_PER_KM };

@@ -11,6 +11,7 @@
   let timer;
   let controller;
   let lastAddress = '';
+  let quotedAddress = ''; // địa chỉ đã có phí ship thành công, không cần hỏi server lại
   const money = value => new Intl.NumberFormat('vi-VN').format(value) + ' đ';
 
   async function quote() {
@@ -41,8 +42,10 @@
       message.textContent = 'Phí ship được tính theo quãng đường lái xe, đơn giá 5.000 đ/km.';
       message.classList.remove('text-danger'); message.classList.add('text-success');
       submit.disabled = false;
+      quotedAddress = lastAddress;
     } catch (err) {
       if (err.name === 'AbortError') return;
+      lastAddress = ''; // cho phép thử lại khi rời ô nhập
       distance.textContent = 'Chưa xác định'; fee.textContent = 'Chưa tính';
       message.textContent = err.message || 'Không thể tính phí ship. Vui lòng kiểm tra địa chỉ.';
       message.classList.remove('text-success'); message.classList.add('text-danger');
@@ -55,6 +58,8 @@
   });
   address.addEventListener('blur', () => {
     clearTimeout(timer);
-    if (address.value.trim().length >= 5) quote();
+    const value = address.value.trim();
+    if (value === quotedAddress) { submit.disabled = false; return; }
+    if (value.length >= 5 && value !== lastAddress) quote();
   });
 })();

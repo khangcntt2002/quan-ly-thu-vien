@@ -146,20 +146,23 @@ exports.confirmPayment = async (req, res) => {
 // Xem danh sách sách mình đã mượn.
 exports.getMyBorrows = async (req, res) => {
   try {
-    const borrows = await Borrow.find({ user: req.user._id })
-      .populate('book')
-      .sort({ borrowDate: -1 });
-
     const now = new Date();
+    // Đánh dấu quá hạn bằng một lệnh duy nhất thay vì save() từng phiếu trong vòng lặp.
+    await Borrow.updateMany(
+      { user: req.user._id, status: 'borrowing', dueDate: { $lt: now } },
+      { $set: { status: 'overdue' } }
+    );
+
+    const borrows = await Borrow.find({ user: req.user._id })
+      .populate('book', 'title author image price dailyRentalFee')
+      .sort({ borrowDate: -1 })
+      .lean();
+
     for (const item of borrows) {
       const lateDays = item.status === 'returned'
         ? (item.lateDays || 0)
         : getLateDays(item.dueDate, now);
 
-      if (item.status === 'borrowing' && lateDays > 0) {
-        item.status = 'overdue';
-        await item.save();
-      }
       item.calculatedLateDays = lateDays;
       item.calculatedLateFee = lateDays * (Number(item.dailyRentalFee) || DEFAULT_DAILY_FEE);
       item.calculatedRentalDays = item.paidDays || 1;
@@ -232,7 +235,9 @@ exports.getAllBorrows = async (req, res) => {
     const borrows = await Borrow.find()
       .populate('user', 'email name')
       .populate('book', 'title')
-      .sort({ borrowDate: -1 });
+      .sort({ borrowDate: -1 })
+      .limit(500)
+      .lean();
     res.render('borrow/all-borrows', { title: 'Tất cả lượt mượn', borrows });
   } catch (err) {
     console.error('Lỗi xem tất cả mượn:', err);

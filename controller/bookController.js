@@ -73,7 +73,7 @@ async function cleanupUploaded(uploaded) {
 // book/getAll
 exports.getAllBooks = async (_req, res) => {
   try {
-    const books = await Book.find();
+    const books = await Book.find().sort({ createdAt: -1 }).lean();
     res.json(books);
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -135,7 +135,7 @@ exports.getBookPage = async (req, res) => {
 // book/:id - trang chi tiết sách — ĐÃ CẬP NHẬT kiểm tra trạng thái mượn
 exports.getBookDetailPage = async (req, res) => {
   try {
-    const book = await Book.findById(req.params.id);
+    const book = await Book.findById(req.params.id).lean();
     // Không có sách thì trả trang 404, tránh lỗi khi Pug đọc book.title của null
     if (!book) {
       return res.status(404).render("error");

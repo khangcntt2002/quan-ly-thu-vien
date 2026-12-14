@@ -46,5 +46,8 @@ const orderSchema = new mongoose.Schema({
 
 // Chặn 2 request đồng thời cùng requestId tạo 2 đơn
 orderSchema.index({ user: 1, requestId: 1 }, { unique: true });
+// Danh sách đơn mới nhất (admin) và doanh thu bán sách theo tháng.
+orderSchema.index({ createdAt: -1 });
+orderSchema.index({ status: 1, paymentStatus: 1, paidAt: -1 });
 
 module.exports = mongoose.model('Order', orderSchema);

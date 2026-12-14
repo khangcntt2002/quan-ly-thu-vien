@@ -90,7 +90,7 @@ block content
                                         strong#shipping-total(data-subtotal=total)= total.toLocaleString('vi-VN') + ' đ'
                                 p#shipping-message.small.text-danger(role="status") Nhập địa chỉ để hệ thống tự tính phí vận chuyển.
                                 button#checkout-submit.btn.btn-primary(type="submit" disabled) Xác nhận đặt hàng
-                            script(src="/js/shipping-estimate.js" defer)
+                            script(src="/js/shipping-estimate.js?v=2" defer)
                         else
                             p.text-danger Xóa sách không còn bán hoặc kiểm tra lại giá trước khi đặt.
                     else

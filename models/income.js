@@ -11,4 +11,6 @@ const incomeSchema = new mongoose.Schema({
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }
 }, { timestamps: true });
 
+incomeSchema.index({ incomeDate: -1 });
+
 module.exports = mongoose.model('Income', incomeSchema);

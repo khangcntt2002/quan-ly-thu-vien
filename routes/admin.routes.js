@@ -115,7 +115,16 @@ router.get('/thu-chi', async (req, res, next) => {
         paymentDate: { $gte: start, $lt: end }
       }).populate('user', 'name email').populate('book', 'title')
         .sort({ paymentDate: -1 }).lean(),
-      Order.find({ status: 'completed', paymentStatus: 'paid' })
+      // Lọc theo tháng ngay trong MongoDB (ngày bán = paidAt, nếu chưa có thì updatedAt)
+      // thay vì tải mọi đơn đã hoàn tất về rồi lọc bằng JavaScript.
+      Order.find({
+        status: 'completed',
+        paymentStatus: 'paid',
+        $or: [
+          { paidAt: { $gte: start, $lt: end } },
+          { paidAt: null, updatedAt: { $gte: start, $lt: end } }
+        ]
+      })
         .populate('user', 'name email')
         .sort({ updatedAt: -1 }).lean()
     ]);

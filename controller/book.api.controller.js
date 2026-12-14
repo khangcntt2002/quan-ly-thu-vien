@@ -27,7 +27,7 @@ function pickBookFields(body = {}) {
 // GET /api/v1/books
 exports.list = async (req, res) => {
     try {
-        const books = await Book.find();
+        const books = await Book.find().sort({ createdAt: -1 }).lean();
         return result.ok(res, books);
     } catch (err) {
         return result.fail(res, 500, 'Loi lay danh sach');

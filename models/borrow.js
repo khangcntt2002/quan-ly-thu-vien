@@ -21,5 +21,9 @@ const borrowSchema = new mongoose.Schema({
 // Index cho các truy vấn theo người mượn, sách và trạng thái.
 borrowSchema.index({ user: 1, status: 1 });
 borrowSchema.index({ book: 1, status: 1 });
+// "Sách của tôi" (sắp theo ngày mượn), thống kê thu chi theo ngày thanh toán, đánh dấu quá hạn.
+borrowSchema.index({ user: 1, borrowDate: -1 });
+borrowSchema.index({ paymentStatus: 1, paymentDate: -1 });
+borrowSchema.index({ status: 1, dueDate: 1 });
 
 module.exports = mongoose.model('Borrow', borrowSchema);
