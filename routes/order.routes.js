@@ -67,7 +67,7 @@ router.post('/', requireSameOrigin, async (req, res) => {
       address.trim().length > 300 || typeof items !== 'string') {
     cart.invalid('Kiểm tra mã đặt hàng, địa chỉ và giỏ hàng.');
   }
-  // Hai tùy chọn thanh toán khi bấm mua: COD hoặc chuyển khoản QR Techcombank.
+  // Hai tùy chọn thanh toán khi bấm mua: COD hoặc chuyển khoản QR (tài khoản demo).
   const paymentMethod = ['cod', 'bankqr'].includes(req.body.paymentMethod)
     ? req.body.paymentMethod : 'cod';
   const rows = cart.parseItems(items);

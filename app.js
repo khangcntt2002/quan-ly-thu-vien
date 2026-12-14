@@ -15,7 +15,7 @@ const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const helmet = require('helmet');
-const { loadUser, requireAuth, requireRole } = require('./middlewares/auth');
+const { loadUser } = require('./middlewares/auth');
 const orderStatus = require('./utils/order-status');
 
 // Kết nối MongoDB. Server vẫn khởi động để báo lỗi cấu hình rõ ràng trong terminal.
@@ -60,10 +60,10 @@ app.set('views', path.join(__dirname, 'views'));
 // Routes chính của dự án.
 app.use('/', require('./routes/auth.routes'));
 app.use('/admin', require('./routes/admin.routes'));
+// Quản trị đơn hàng: middleware bắt buộc đăng nhập + vai trò admin nằm trong router.
+app.use('/admin', require('./routes/adminOrders.routes'));
 // Thêm mới: trang quản lý nhập/xuất kho sách (chỉ admin)
 app.use('/admin/kho', require('./routes/stock.routes'));
-// Route cũ dùng MySQL: chỉ admin được truy cập.
-app.use('/user', requireAuth, requireRole('admin'), require('./routes/userRoute'));
 app.use('/book', require('./routes/bookRoute'));
 app.use('/borrow', require('./routes/borrowRoute'));
 app.use('/cart', require('./routes/cart.routes'));

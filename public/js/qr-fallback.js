@@ -1,5 +1,5 @@
 // Thêm mới: nếu ảnh QR động không tải được (server chưa khởi động lại,
-// tạm lỗi sinh mã...) thì tự thay bằng ảnh QR tĩnh Techcombank thật,
+// tạm lỗi sinh mã...) thì tự thay bằng ảnh QR tĩnh của TÀI KHOẢN DEMO,
 // tránh hiển thị ô ảnh vỡ trên trang.
 (function () {
   'use strict';

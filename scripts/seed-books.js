@@ -16,7 +16,8 @@ async function seed() {
   let created = 0;
   for (const item of books) {
     if (await Book.exists({ title: item.title })) continue;
-    await Book.create(item);
+    // Sách nạp mẫu cũng được nhập sẵn 20 cuốn vào kho.
+    await Book.create({ ...item, stock: 20 });
     created += 1;
   }
   console.log(`Da them ${created} sach moi, tong so sach: ${await Book.countDocuments()}`);

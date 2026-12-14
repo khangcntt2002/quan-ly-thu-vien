@@ -44,23 +44,23 @@ block content
             .card-body
                 h2.h6.mb-3
                     i.bi.bi-qr-code.me-1
-                    | Quét mã chuyển khoản (Techcombank – VietQR)
+                    | Quét mã chuyển khoản (Tài khoản demo – VietQR)
                 .row.g-3.align-items-center
                     .col-md-auto.text-center
-                        img.img-fluid.rounded.border(src='/orders/' + order._id + '/qr.png' data-qr-fallback="/images/qr-card.jpg" alt="Mã QR VietQR đã điền sẵn số tiền" style="max-width:200px")
+                        img.img-fluid.rounded.border(src='/orders/' + order._id + '/qr.png' data-qr-fallback="/images/qr-demo.png" alt="Mã QR VietQR đã điền sẵn số tiền" style="max-width:200px")
                         small.d-block.text-secondary.mt-1 Quét mã là app tự hiện sẵn số tiền
                     .col-md
                         table.table.table-sm.table-borderless.mb-2
                             tbody
                                 tr
                                     th Ngân hàng
-                                    td Techcombank (VietQR / Napas247)
+                                    td MB Bank (VietQR / Napas247) – DEMO
                                 tr
                                     th Chủ tài khoản
-                                    td VO MINH PHUC
+                                    td NGUYEN VAN DEMO
                                 tr
                                     th Số tài khoản
-                                    td 1904 0064 6290 10
+                                    td 0123 4567 89
                                 tr
                                     th Số tiền chuyển
                                     td.fw-bold.text-danger= order.total.toLocaleString('vi-VN') + ' đ'

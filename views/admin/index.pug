@@ -30,9 +30,9 @@ block content
                         h2.h3.mb-0= summary.activeBorrows || 0
         .card.admin-revenue-card.mb-4
             .card-body.p-4
-                p.mb-1.opacity-75 Tổng tiền thanh toán trong tháng này
+                p.mb-1.opacity-75 Tổng thu trong tháng này
                 h2.h3.mb-0= (summary.monthlyRevenue || 0).toLocaleString('vi-VN') + ' ₫'
-                small.opacity-75 Tính từ các lượt mượn đã thanh toán; chưa bao gồm khoản chi vận hành.
+                small.opacity-75 Dịch vụ mượn sách: #{(summary.borrowRevenue || 0).toLocaleString('vi-VN')} ₫ · Đơn bán hoàn tất: #{(summary.orderRevenue || 0).toLocaleString('vi-VN')} ₫. Chưa trừ khoản chi vận hành.
 
         h2.h5.mb-3 Chức năng quản trị
         .row.g-3

@@ -1,10 +1,10 @@
-// ===== Thêm mới: sinh ảnh QR động, có ảnh QR tĩnh thật làm dự phòng =====
-// Nếu thư viện qrcode chưa cài hoặc sinh lỗi, trả về QR Techcombank tĩnh để
+// ===== Thêm mới: sinh ảnh QR động, có ảnh QR tĩnh demo làm dự phòng =====
+// Nếu thư viện qrcode chưa cài hoặc sinh lỗi, trả về QR tĩnh của TÀI KHOẢN DEMO để
 // trang không bao giờ hiển thị ảnh vỡ (broken image).
 const path = require('node:path');
 const fs = require('node:fs');
 
-const FALLBACK_PATH = path.join(__dirname, '../public/images/qr-card.jpg');
+const FALLBACK_PATH = path.join(__dirname, '../public/images/qr-demo.png');
 const fallbackPng = fs.existsSync(FALLBACK_PATH)
   ? fs.readFileSync(FALLBACK_PATH)
   : null;
@@ -37,7 +37,7 @@ async function pngFromPayload(payload) {
   }
 }
 
-// Gửi ảnh ra response: ưu tiên QR động; lỗi thì dùng QR tĩnh thật của Techcombank.
+// Gửi ảnh ra response: ưu tiên QR động; lỗi thì dùng QR tĩnh của tài khoản demo.
 function sendImage(res, buf) {
   const useFallback = !buf;
   res.setHeader('Content-Type', useFallback ? fallbackMime : 'image/png');

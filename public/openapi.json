@@ -161,6 +161,25 @@
           }
         }
       },
+      "OrderStatus": {
+        "type": "string",
+        "description": "Trạng thái đơn hàng dùng chung với utils/order-status.js (labels + transitions).",
+        "enum": [
+          "pending",
+          "confirmed",
+          "shipping",
+          "completed",
+          "cancelled"
+        ]
+      },
+      "OrderPaymentStatus": {
+        "type": "string",
+        "description": "Trạng thái thu tiền của đơn hàng.",
+        "enum": [
+          "unpaid",
+          "paid"
+        ]
+      },
       "OrderItemInput": {
         "type": "object",
         "required": [
@@ -208,6 +227,12 @@
             "type": "string",
             "format": "email",
             "description": "Email nhận thay thế; chỉ Admin được dùng."
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "paymentStatus": {
+            "$ref": "#/components/schemas/OrderPaymentStatus"
           }
         }
       }

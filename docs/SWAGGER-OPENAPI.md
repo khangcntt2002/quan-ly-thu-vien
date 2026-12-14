@@ -11,6 +11,10 @@
 3. Nhấn **Authorize** trong Swagger UI và dán token.
 4. Thử các API yêu cầu đăng nhập hoặc quyền Admin.
 
+## Kiểm tra đặc tả (`validate:api`)
+- Enum `OrderStatus` và `OrderPaymentStatus` trong `public/openapi.json` phải khớp danh sách khai báo chung ở `utils/order-status.js`.
+- Chạy `npm run validate:api` (`scripts/validate-openapi.js`); script in `✅` khi khớp và trả mã lỗi khác 0 nếu lệch.
+
 ## Ghi chú
 - Các file Swagger được thêm mới, không chỉnh sửa file mã nguồn hiện có.
 - `/docs/` và `/openapi.json` được phục vụ thông qua `express.static` hiện có trong `app.js`.

@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
-const { STATUSES } = require('../utils/order-status');
+const {
+  statuses,
+  PAYMENT_METHODS,
+  PAYMENT_STATUSES
+} = require('../utils/order-status');
 
 // Mỗi dòng đơn tham chiếu Book nhưng chụp lại title + unitPrice lúc đặt,
 // để đổi tên/giá sách sau này không làm sai đơn cũ.
@@ -22,15 +26,17 @@ const orderSchema = new mongoose.Schema({
   shippingRate: { type: Number, min: 0, default: 5000 },
   shippingFee: { type: Number, min: 0, default: 0 },
   total: { type: Number, required: true, min: 0 },
-  // pending → confirmed → shipping → completed; cancelled khi bị hủy
-  status: { type: String, enum: STATUSES, default: 'pending', index: true },
-  // paymentMethod: 'cod' = trả tiền mặt khi nhận hàng; 'bankqr' = chuyển khoản QR Techcombank
+  // pending → confirmed → shipping → completed; cancelled khi bị hủy.
+  // Enum giới hạn các giá trị được lưu; utils/order-status.js quy định bước nào
+  // được phép chuyển từ trạng thái hiện tại (bảng transitions).
+  status: { type: String, enum: statuses, default: 'pending', index: true },
+  // paymentMethod: 'cod' = trả tiền mặt khi nhận hàng; 'bankqr' = chuyển khoản QR (tài khoản demo)
   paymentMethod: {
-    type: String, enum: ['cod', 'bankqr'], default: 'cod', index: true
+    type: String, enum: Object.keys(PAYMENT_METHODS), default: 'cod', index: true
   },
   // paymentStatus: unpaid = chưa thu; paid = đã chuyển khoản / đã thu tiền
   paymentStatus: {
-    type: String, enum: ['unpaid', 'paid'], default: 'unpaid'
+    type: String, enum: PAYMENT_STATUSES, default: 'unpaid'
   },
   paidAt: { type: Date, default: null },
   // Hủy đơn không xóa document: chỉ lưu thời điểm và người hủy

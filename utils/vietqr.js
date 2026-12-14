@@ -1,9 +1,11 @@
-// Sinh mã VietQR động (NAPAS / Techcombank) gắn sẵn số tiền và nội dung chuyển khoản.
+// Sinh mã VietQR động (NAPAS) gắn sẵn số tiền và nội dung chuyển khoản.
 // Cấu trúc EMV-CoP: mỗi trường là TLV: tag 2 ký tự + độ dài 2 ký tự (thập phân) + giá trị.
 
-// Thông tin tài khoản nhận tiền: Techcombank (BIN 970407) – VO MINH PHUC
-const BIN = '970407';
-const ACCOUNT_NO = '19040064629010';
+// TÀI KHOẢN DEMO – không dùng tài khoản thật. QR chỉ để trình diễn luồng thanh toán:
+// cấu trúc payload hợp lệ (app quét giải mã được) nhưng chuyển tiền tới số TK demo sẽ không thành công.
+// Ngân hàng demo: MB Bank (BIN 970422) – chủ TK NGUYEN VAN DEMO
+const BIN = '970422';
+const ACCOUNT_NO = '0123456789';
 
 const tlv = (tag, value) => tag + String(value.length).padStart(2, '0') + value;
 
@@ -39,7 +41,7 @@ function buildVietQrPayload({ amount, purpose }) {
     payload += tlv('54', String(amount)); // Tag 54: số tiền chuyển (app tự điền)
   }
   payload += tlv('58', 'VN');
-  payload += tlv('59', 'TCB');           // Tên viết tắt đơn vị nhận
+  payload += tlv('59', 'DEMO');          // Tên viết tắt đơn vị nhận (tài khoản demo)
   payload += tlv('60', 'Hanoi');
   if (purpose) {
     const clean = String(purpose).replace(/[^\w-]/g, '').slice(0, 25);

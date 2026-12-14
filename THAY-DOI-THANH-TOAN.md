@@ -1,4 +1,4 @@
-# Thay đổi: Thanh toán QR thật + 2 tùy chọn khi bấm mua
+# Thay đổi: Thanh toán QR (tài khoản demo) + 2 tùy chọn khi bấm mua
 
 > Nguyên tắc: **chỉ thêm mới**, không sửa/xóa logic và giao diện cũ. Các file cũ giữ nguyên dòng code gốc; phần bổ sung là field mới, route mới, block giao diện mới và file mới.
 
@@ -8,17 +8,18 @@
    - Đặt hàng → đơn ở trạng thái `pending` (chờ duyệt) → admin kiểm duyệt xác nhận (`confirmed`) → giao hàng (`shipping`) → hoàn thành (`completed`).
    - Trả tiền mặt cho shipper khi nhận sách; admin bấm "Xác nhận đã thanh toán" khi thu tiền.
 
-2. **Chuyển khoản QR – Techcombank (thanh toán trước)**
-   - Quét mã VietQR thật, chuyển đúng số tiền đơn, nội dung `DHxxxxxx` (6 ký tự cuối của mã đơn).
+2. **Chuyển khoản QR – Tài khoản demo (thanh toán trước)**
+   - Quét mã VietQR demo, chuyển đúng số tiền đơn, nội dung `DHxxxxxx` (6 ký tự cuối của mã đơn).
    - Sau khi chuyển, khách bấm **"Tôi đã chuyển khoản"** → đơn chuyển `paid` (Đã thanh toán), chờ admin đối chiếu sao kê.
    - Admin bấm **"Xác nhận đã thanh toán"** rồi duyệt trạng thái đơn để giao hàng.
 
-## Tài khoản nhận tiền (QR thật)
+## Tài khoản nhận tiền (DEMO – không dùng tài khoản thật)
 
-- Ngân hàng: Techcombank (VietQR / Napas247), BIN `970407`
-- Chủ tài khoản: VO MINH PHUC
-- Số tài khoản: `1904 0064 6290 10`
-- Ảnh QR tham khảo: `public/images/qr-card.jpg`, `public/images/qr-thanhtoan.jpg`.
+- Ngân hàng demo: MB Bank (VietQR / Napas247), BIN `970422`
+- Chủ tài khoản (demo): NGUYEN VAN DEMO
+- Số tài khoản (demo): `0123 4567 89`
+- Ảnh QR demo tĩnh: `public/images/qr-demo.png` (sinh từ payload chuẩn, không gắn số tiền).
+- Lưu ý: đây là **tài khoản demo** chỉ để trình diễn luồng thanh toán; chuyển tiền thật tới số TK này sẽ không thành công. Khi triển khai thật, thay `BIN`, `ACCOUNT_NO` trong `utils/vietqr.js` bằng tài khoản nhận tiền chính thức.
 
 ### QR động – quét là hiện sẵn số tiền
 
@@ -58,7 +59,7 @@ Trang thanh toán phí mượn (`/borrow/payment`) cũng dùng QR động này, 
 | `views/order-detail.pug` | Hiển thị QR thật, số tiền, nội dung CK, nút "Tôi đã chuyển khoản" |
 | `views/orders.pug`, `views/admin/orders.pug` | Cột/badge trạng thái thanh toán |
 | `views/admin/order-detail.pug` | Thông tin thanh toán, ảnh QR đối chiếu, nút xác nhận đã thanh toán |
-| `views/borrow/payment.pug` | Thay thanh toán mô phỏng bằng QR Techcombank thật |
+| `views/borrow/payment.pug` | Thay thanh toán mô phỏng bằng QR chuyển khoản (tài khoản demo) |
 
 ## Chạy
 
@@ -93,7 +94,7 @@ Trang **`/admin/kho`** chỉ dành cho admin, có nút ở thanh điều hướn
 
 ## QR luôn hiển thị chắc chắn (bổ sung)
 
-- `utils/qrImage.js` (mới): sinh PNG động; nếu thư viện `qrcode` chưa sẵn sàng hoặc sinh lỗi, tự trả về ảnh QR tĩnh Techcombank thật (`public/images/qr-card.jpg`) thay vì trả trang lỗi HTML.
+- `utils/qrImage.js` (mới): sinh PNG động; nếu thư viện `qrcode` chưa sẵn sàng hoặc sinh lỗi, tự trả về ảnh QR tĩnh của tài khoản demo (`public/images/qr-demo.png`) thay vì trả trang lỗi HTML.
 - `public/js/qr-fallback.js` (mới): trình duyệt nếu chưa tải được ảnh QR động sẽ tự đổi sang ảnh QR tĩnh, không còn ô ảnh vỡ.
 - `views/layout.pug`: thêm 1 dòng nạp script mới; 3 thẻ ảnh QR (đơn người dùng, đơn admin, trang mượn) thêm thuộc tính `data-qr-fallback`.
 - Nếu trang vẫn chưa hiện QR động: tắt server cũ (Ctrl+C) và chạy lại `npm run dev` để nạp route/JS mới; ảnh tĩnh sẽ hiển thị ngay trong lúc đó.

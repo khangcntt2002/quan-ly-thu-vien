@@ -5,20 +5,19 @@ const User = require('../models/mongoUser');
 const Borrow = require('../models/borrow');
 const mongoose = require('mongoose');
 const Expense = require('../models/expense');
+const Income = require('../models/income');
 const Order = require('../models/order');
 const Cart = require('../models/cart');
-const orderStatus = require('../utils/order-status');
-const vietqr = require('../utils/vietqr');
-const qrImage = require('../utils/qrImage');
 
 router.use(requireAuth, requireRole('admin'));
 
+// Trang chủ quản trị: thống kê nhanh. Doanh thu gồm phí mượn + đơn mua hoàn tất.
 router.get('/', async (req, res, next) => {
   try {
     const monthStart = new Date();
     monthStart.setDate(1);
     monthStart.setHours(0, 0, 0, 0);
-    const [bookCount, userCount, borrowCount, activeBorrowCount, monthlyPayments] = await Promise.all([
+    const [bookCount, userCount, borrowCount, activeBorrowCount, monthlyPayments, monthlyOrders] = await Promise.all([
       Book.countDocuments(),
       User.countDocuments(),
       Borrow.countDocuments(),
@@ -26,14 +25,26 @@ router.get('/', async (req, res, next) => {
       Borrow.aggregate([
         { $match: { paymentDate: { $gte: monthStart }, paymentStatus: 'paid' } },
         { $group: { _id: null, total: { $sum: '$paidAmount' }, late: { $sum: '$lateFee' } } }
+      ]),
+      Order.aggregate([
+        { $match: { status: 'completed', paymentStatus: 'paid' } },
+        { $addFields: { saleDate: { $ifNull: ['$paidAt', '$updatedAt'] } } },
+        { $match: { saleDate: { $gte: monthStart } } },
+        { $group: { _id: null, total: { $sum: '$total' } } }
       ])
     ]);
-    const monthlyRevenue = monthlyPayments[0]
+    const borrowRevenue = monthlyPayments[0]
       ? (monthlyPayments[0].total || 0) + (monthlyPayments[0].late || 0)
       : 0;
+    const orderRevenue = monthlyOrders[0] ? monthlyOrders[0].total || 0 : 0;
+    const monthlyRevenue = borrowRevenue + orderRevenue;
     res.render('admin/index', {
       title: 'Quản trị hệ thống', user: req.user,
-      stats: { books: bookCount, users: userCount, borrows: borrowCount, activeBorrows: activeBorrowCount, monthlyRevenue }
+      stats: {
+        books: bookCount, users: userCount, borrows: borrowCount,
+        activeBorrows: activeBorrowCount, monthlyRevenue,
+        orderRevenue, borrowRevenue
+      }
     });
   } catch (err) { next(err); }
 });
@@ -45,47 +56,110 @@ router.get('/users', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// ===== Quản lý thu chi =====
 
-// Trang thu chi: doanh thu từ thanh toán mượn sách và phụ thu trễ hạn đã chốt.
+// Lọc theo tháng: ?month=YYYY-MM; mặc định tháng hiện tại, không xem được tháng tương lai.
+function resolveMonth(queryMonth) {
+  const now = new Date();
+  const currentStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  let start = currentStart;
+  if (typeof queryMonth === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(queryMonth)) {
+    const [y, m] = queryMonth.split('-').map(Number);
+    const candidate = new Date(y, m - 1, 1);
+    if (candidate.getTime() <= currentStart.getTime()) start = candidate;
+  }
+  const end = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+  return { start, end, currentStart };
+}
+
+function monthQuery(start) {
+  return `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function monthRedirect(month, extra) {
+  return '/admin/thu-chi' + (month ? `?month=${encodeURIComponent(month)}&${extra}` : `?${extra}`);
+}
+
+// Kiểm tra dùng chung cho form ghi thu và ghi chi.
+function validateRecordInput({ title, category, amount, dateRaw, dateValue, note }) {
+  if (!title || title.length > 120) return 'Tên khoản không hợp lệ (tối đa 120 ký tự).';
+  if (category.length > 60) return 'Danh mục quá dài.';
+  if (!Number.isFinite(amount) || amount <= 0) return 'Số tiền phải là số lớn hơn 0.';
+  if (!dateRaw || Number.isNaN(dateValue.getTime())) return 'Ngày ghi nhận không hợp lệ.';
+  if (dateValue.getTime() > Date.now()) return 'Không được ghi ngày trong tương lai.';
+  if (note.length > 500) return 'Ghi chú tối đa 500 ký tự.';
+  return null;
+}
+
+// GET /admin/thu-chi – tổng thu (phí mượn, phụ trễ, đơn bán hoàn tất, thu ghi tay),
+// tổng chi, chênh lệch và danh sách giao dịch trong tháng đang xem.
 router.get('/thu-chi', async (req, res, next) => {
   try {
-    const now = new Date();
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const { start, end, currentStart } = resolveMonth(req.query.month);
 
-    const [payments, latePayments, expenses, borrowPayments] = await Promise.all([
+    const [payments, latePayments, expenses, incomes, borrowPayments, salesOrdersAll] = await Promise.all([
       Borrow.aggregate([
-        { $match: { paymentStatus: 'paid', paymentDate: { $gte: monthStart, $lt: nextMonth } } },
+        { $match: { paymentStatus: 'paid', paymentDate: { $gte: start, $lt: end } } },
         { $group: { _id: null, total: { $sum: '$paidAmount' }, count: { $sum: 1 } } }
       ]),
       Borrow.aggregate([
-        { $match: { returnDate: { $gte: monthStart, $lt: nextMonth }, lateFee: { $gt: 0 } } },
+        { $match: { returnDate: { $gte: start, $lt: end }, lateFee: { $gt: 0 } } },
         { $group: { _id: null, total: { $sum: '$lateFee' } } }
       ]),
-      Expense.find({ expenseDate: { $gte: monthStart, $lt: nextMonth } })
+      Expense.find({ expenseDate: { $gte: start, $lt: end } })
         .sort({ expenseDate: -1 }).lean(),
+      Income.find({ incomeDate: { $gte: start, $lt: end } })
+        .sort({ incomeDate: -1 }).lean(),
       Borrow.find({
         paymentStatus: 'paid',
-        paymentDate: { $gte: monthStart, $lt: nextMonth }
+        paymentDate: { $gte: start, $lt: end }
       }).populate('user', 'name email').populate('book', 'title')
-        .sort({ paymentDate: -1 }).lean()
+        .sort({ paymentDate: -1 }).lean(),
+      Order.find({ status: 'completed', paymentStatus: 'paid' })
+        .populate('user', 'name email')
+        .sort({ updatedAt: -1 }).lean()
     ]);
+
+    const salesOrders = salesOrdersAll.filter((order) => {
+      const saleDate = order.paidAt || order.updatedAt;
+      return saleDate && saleDate >= start && saleDate < end;
+    });
 
     const rentalRevenue = payments[0] ? payments[0].total : 0;
     const lateRevenue = latePayments[0] ? latePayments[0].total : 0;
-    const totalIncome = rentalRevenue + lateRevenue;
-    const totalExpense = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const orderSales = salesOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const manualIncome = incomes.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+    const totalIncome = rentalRevenue + lateRevenue + orderSales + manualIncome;
+    const totalExpense = expenses.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+
+    const prevMonth = new Date(start.getFullYear(), start.getMonth() - 1, 1);
+    const canGoNext = start.getTime() < currentStart.getTime();
+    const nextMonth = canGoNext
+      ? new Date(start.getFullYear(), start.getMonth() + 1, 1)
+      : null;
 
     res.render('admin/thu-chi', {
       title: 'Quản lý thu chi',
       user: req.user,
-      monthLabel: now.toLocaleDateString('vi-VN', { month: 'long', year: 'numeric' }),
+      monthLabel: start.toLocaleDateString('vi-VN', { month: 'long', year: 'numeric' }),
+      monthValue: monthQuery(start),
+      prevMonth: monthQuery(prevMonth),
+      nextMonth: nextMonth ? monthQuery(nextMonth) : null,
+      canGoNext,
       summary: {
-        rentalRevenue, lateRevenue, totalIncome, totalExpense,
+        rentalRevenue,
+        lateRevenue,
+        orderSales,
+        manualIncome,
+        totalIncome,
+        totalExpense,
         profit: totalIncome - totalExpense,
-        paymentCount: payments[0] ? payments[0].count : 0
+        paymentCount: payments[0] ? payments[0].count : 0,
+        orderSaleCount: salesOrders.length
       },
       expenses,
+      incomes,
+      salesOrders,
       borrowPayments,
       query: req.query
     });
@@ -94,7 +168,7 @@ router.get('/thu-chi', async (req, res, next) => {
   }
 });
 
-// Admin ghi nhận một khoản chi.
+// POST /admin/thu-chi/expense – ghi nhận một khoản chi.
 router.post('/thu-chi/expense', async (req, res, next) => {
   try {
     const title = String(req.body.title || '').trim();
@@ -102,18 +176,75 @@ router.post('/thu-chi/expense', async (req, res, next) => {
     const amount = Number(req.body.amount);
     const expenseDate = new Date(req.body.expenseDate);
     const note = String(req.body.note || '').trim();
+    const month = String(req.body.month || '');
 
-    if (!title || title.length > 120 || !Number.isFinite(amount) || amount <= 0 ||
-        !req.body.expenseDate || Number.isNaN(expenseDate.getTime()) ||
-        expenseDate > new Date() || category.length > 60 || note.length > 500) {
-      return res.status(400).redirect('/admin/thu-chi?error=invalid');
+    const invalid = validateRecordInput({
+      title, category, amount, dateRaw: req.body.expenseDate,
+      dateValue: expenseDate, note
+    });
+    if (invalid) {
+      return res.status(400).redirect(monthRedirect(month, 'error=invalid'));
     }
 
     await Expense.create({
       title, category, amount, expenseDate, note,
       createdBy: req.user._id
     });
-    return res.redirect('/admin/thu-chi?saved=1');
+    return res.redirect(monthRedirect(month, 'saved=expense'));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /admin/thu-chi/income – ghi nhận một khoản thu thủ công.
+router.post('/thu-chi/income', async (req, res, next) => {
+  try {
+    const title = String(req.body.title || '').trim();
+    const category = String(req.body.category || 'Khác').trim();
+    const amount = Number(req.body.amount);
+    const incomeDate = new Date(req.body.incomeDate);
+    const note = String(req.body.note || '').trim();
+    const month = String(req.body.month || '');
+
+    const invalid = validateRecordInput({
+      title, category, amount, dateRaw: req.body.incomeDate,
+      dateValue: incomeDate, note
+    });
+    if (invalid) {
+      return res.status(400).redirect(monthRedirect(month, 'error=invalid'));
+    }
+
+    await Income.create({
+      title, category, amount, incomeDate, note,
+      createdBy: req.user._id
+    });
+    return res.redirect(monthRedirect(month, 'saved=income'));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /admin/thu-chi/expense/:id/delete – xóa một khoản chi đã ghi nhầm.
+router.post('/thu-chi/expense/:id/delete', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).redirect(monthRedirect(req.body.month || req.query.month || '', 'error=invalid'));
+    }
+    await Expense.findByIdAndDelete(req.params.id);
+    return res.redirect(monthRedirect(req.body.month || req.query.month || '', 'deleted=expense'));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /admin/thu-chi/income/:id/delete – xóa một khoản thu ghi nhầm.
+router.post('/thu-chi/income/:id/delete', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).redirect(monthRedirect(req.body.month || req.query.month || '', 'error=invalid'));
+    }
+    await Income.findByIdAndDelete(req.params.id);
+    return res.redirect(monthRedirect(req.body.month || req.query.month || '', 'deleted=income'));
   } catch (err) {
     next(err);
   }
@@ -156,102 +287,6 @@ router.post('/users/:id/delete', async (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
-
-// ===== Quản lý đơn hàng (đơn mua sách từ giỏ hàng) =====
-router.get('/orders', async (req, res, next) => {
-  try {
-    const orders = await Order.find().populate('user', 'name email')
-      .sort({ createdAt: -1 }).limit(200).lean();
-    res.render('admin/orders', { title: 'Quản lý đơn hàng', user: req.user, orders });
-  } catch (err) { next(err); }
-});
-
-// GET /admin/orders/:id/qr.png – mã QR động để admin đối chiếu số tiền khách cần chuyển.
-router.get('/orders/:id/qr.png', async (req, res, next) => {
-  try {
-    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-      return res.status(404).render('error', { status: 404, title: 'Không tìm thấy đơn hàng' });
-    }
-    const order = await Order.findById(req.params.id).select('total paymentMethod').lean();
-    if (!order) {
-      return res.status(404).render('error', { status: 404, title: 'Không tìm thấy đơn hàng' });
-    }
-    if (order.paymentMethod !== 'bankqr') {
-      return res.status(404).render('error', { status: 404, title: 'Đơn không dùng QR' });
-    }
-    const payload = vietqr.buildVietQrPayload({
-      amount: order.total,
-      purpose: 'DH' + String(order._id).slice(-6)
-    });
-    const buf = await qrImage.pngFromPayload(payload);
-    qrImage.sendImage(res, buf);
-  } catch (err) { next(err); }
-});
-
-router.get('/orders/:id', async (req, res, next) => {
-  try {
-    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-      return res.status(404).render('error', { status: 404, title: 'Không tìm thấy đơn hàng' });
-    }
-    const order = await Order.findById(req.params.id).select('-fingerprint')
-      .populate('user', 'name email').lean();
-    if (!order) {
-      return res.status(404).render('error', { status: 404, title: 'Không tìm thấy đơn hàng' });
-    }
-    res.render('admin/order-detail', {
-      title: 'Chi tiết đơn hàng', user: req.user, order,
-      nextStatuses: orderStatus.nextOf(order.status)
-    });
-  } catch (err) { next(err); }
-});
-
-// Đổi trạng thái theo luồng hợp lệ. Cập nhật có điều kiện để 2 admin thao tác cùng lúc không ghi đè nhau.
-router.post('/orders/:id/status', async (req, res, next) => {
-  try {
-    const id = req.params.id;
-    const target = String(req.body.status || '');
-    if (!mongoose.isObjectIdOrHexString(id) || !orderStatus.STATUSES.includes(target)) {
-      return res.status(400).render('error', { status: 400, title: 'Yêu cầu không hợp lệ' });
-    }
-    const allowedFrom = orderStatus.STATUSES.filter((from) => orderStatus.canMove(from, target));
-    const set = { status: target };
-    if (target === 'cancelled') {
-      set.cancelledAt = new Date();
-      set.cancelledBy = 'admin';
-    }
-    const updated = await Order.findOneAndUpdate(
-      { _id: id, status: { $in: allowedFrom } },
-      { $set: set },
-      { returnDocument: 'after' }
-    );
-    if (!updated) {
-      return res.status(409).render('error', {
-        status: 409, title: 'Không thể đổi trạng thái',
-        message: 'Đơn không tồn tại hoặc trạng thái hiện tại không cho phép chuyển sang bước này.'
-      });
-    }
-    return res.redirect(303, '/admin/orders/' + id);
-  } catch (err) { next(err); }
-});
-
-// Admin đối chiếu sao kê QR (hoặc thu tiền COD khi giao) rồi đánh dấu đã thanh toán.
-router.post('/orders/:id/paid', async (req, res, next) => {
-  try {
-    const id = req.params.id;
-    if (!mongoose.isObjectIdOrHexString(id)) {
-      return res.status(400).render('error', { status: 400, title: 'Yêu cầu không hợp lệ' });
-    }
-    const updated = await Order.findByIdAndUpdate(id,
-      { $set: { paymentStatus: 'paid', paidAt: new Date() } },
-      { returnDocument: 'after' });
-    if (!updated) {
-      return res.status(404).render('error', {
-        status: 404, title: 'Không tìm thấy đơn hàng'
-      });
-    }
-    return res.redirect(303, '/admin/orders/' + id);
-  } catch (err) { next(err); }
 });
 
 module.exports = router;

@@ -6,6 +6,12 @@ const Book = require(path.join(__dirname, '../models/book'));
 // Import model Borrow để kiểm tra trạng thái mượn
 const Borrow = require("../models/borrow");
 
+// Thêm mới: phiếu kho để ghi nhận số sách nhập sẵn khi thêm sách.
+const StockMovement = require(path.join(__dirname, "../models/stockMovement"));
+
+// Số cuốn nhập sẵn vào kho mỗi khi thêm một sách mới.
+const INITIAL_STOCK = 20;
+
 // MỤC 6: Dùng service đã tạo ở mục 5 để upload và dọn ảnh.
 const { uploadImage, deleteImage } = require("../services/image.service");
 const categories = [
@@ -42,6 +48,13 @@ function readBookFields(body = {}) {
   data.price = Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 200000;
   const parsedDailyFee = Number(body.dailyRentalFee);
   data.dailyRentalFee = Number.isFinite(parsedDailyFee) && parsedDailyFee >= 0 ? parsedDailyFee : 5000;
+
+  // Danh mục lớn bỏ trống hoặc không nằm trong danh sách hợp lệ thì bỏ key đi,
+  // để schema tự gán giá trị mặc định "Công nghệ" — tránh lỗi enum khi thêm sách.
+  if (!categories.includes(data.menuCategory)) {
+    delete data.menuCategory;
+  }
+
   return data;
 }
 
@@ -195,7 +208,24 @@ exports.AddBook = async (req, res) => {
 
     // Không chọn ảnh thì schema tự dùng ảnh mặc định.
     stage = "database";
-    newBook = await Book.create(data);
+    // Sách mới luôn được nhập sẵn 20 cuốn vào kho.
+    newBook = await Book.create({ ...data, stock: INITIAL_STOCK });
+
+    // Ghi phiếu nhập kho ban đầu để lịch sử ở /admin/kho đồng bộ với tồn kho.
+    // Lỗi ghi phiếu không làm hỏng việc thêm sách (sách vẫn đã lưu với stock = 20).
+    if (req.user && req.user._id) {
+      try {
+        await StockMovement.create({
+          book: newBook._id,
+          type: "import",
+          quantity: INITIAL_STOCK,
+          note: "Nhập kho ban đầu khi thêm sách",
+          user: req.user._id
+        });
+      } catch (movementErr) {
+        console.error("Ghi phiếu nhập kho ban đầu thất bại:", movementErr.message);
+      }
+    }
   } catch (err) {
     // Ảnh có thể đã lên Cloudinary dù MongoDB chưa lưu được sách.
     await cleanupUploaded(uploaded);

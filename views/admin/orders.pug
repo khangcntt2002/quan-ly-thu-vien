@@ -39,6 +39,6 @@ block content
                                     span.badge(class=orderStatus.badge(order.status))= orderStatus.label(order.status)
                                 td
                                     span.badge(class=orderStatus.paymentStatusBadge(order.paymentStatus))= orderStatus.paymentStatusLabel(order.paymentStatus)
-                                    div.small.text-secondary= order.paymentMethod === 'bankqr' ? 'QR Techcombank' : 'COD'
+                                    div.small.text-secondary= order.paymentMethod === 'bankqr' ? 'QR (tài khoản demo)' : 'COD'
                                 td
                                     a.btn.btn-sm.btn-outline-primary(href='/admin/orders/' + order._id) Chi tiết

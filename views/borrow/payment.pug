@@ -36,16 +36,16 @@ block content
               .card-body.text-center
                 h3.h6.mb-2
                   i.bi.bi-qr-code.me-1
-                  | Quét mã chuyển khoản – Techcombank VietQR
-                img.img-fluid(src='/borrow/payment/qr.png?bookId=' + book._id + '&dueDate=' + dueDateInput data-qr-fallback="/images/qr-card.jpg" alt='Mã QR VietQR đã điền sẵn phí mượn' style='max-width:210px')
+                  | Quét mã chuyển khoản – Tài khoản demo (VietQR)
+                img.img-fluid(src='/borrow/payment/qr.png?bookId=' + book._id + '&dueDate=' + dueDateInput data-qr-fallback="/images/qr-demo.png" alt='Mã QR VietQR đã điền sẵn phí mượn' style='max-width:210px')
                 table.table.table-sm.table-borderless.text-start.mt-2.mb-2
                   tbody
                     tr
                       th Ngân hàng / Chủ TK
-                      td Techcombank – VO MINH PHUC
+                      td MB Bank – NGUYEN VAN DEMO (tài khoản demo)
                     tr
                       th Số tài khoản
-                      td 1904 0064 6290 10
+                      td 0123 4567 89
                     tr
                       th Số tiền chuyển
                       td.fw-bold.text-danger= totalAmount.toLocaleString('vi-VN') + ' ₫'
