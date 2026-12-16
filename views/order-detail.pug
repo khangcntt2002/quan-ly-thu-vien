@@ -79,7 +79,7 @@ block content
                                 div
                                     | Đã ghi nhận “đã thanh toán”
                                     if order.paidAt
-                                        | lúc #{fmtDate(order.paidAt)}
+                                        |  lúc #{fmtDate(order.paidAt)}
                                     | . Chờ admin đối chiếu và giao hàng.
     else
         .alert.alert-light.mb-3

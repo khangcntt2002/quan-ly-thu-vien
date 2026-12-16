@@ -3,7 +3,7 @@ extends ../layout
 block content
     - const values = typeof old !== 'undefined' && old ? old : {}
     - const formError = typeof error !== 'undefined' ? error : null
-    - const destination = typeof nextPath !== 'undefined' && nextPath === '/admin' ? '/admin' : '/'
+    - const destination = typeof nextPath !== 'undefined' && nextPath ? nextPath : '/'
     .row.justify-content-center.py-3.py-md-4
         .col-md-8.col-lg-6
             .card.border-0.shadow-sm.rounded-4

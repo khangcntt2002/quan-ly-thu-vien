@@ -192,7 +192,7 @@ router.post('/thu-chi/expense', async (req, res, next) => {
       dateValue: expenseDate, note
     });
     if (invalid) {
-      return res.status(400).redirect(monthRedirect(month, 'error=invalid'));
+      return res.redirect(303, monthRedirect(month, 'error=invalid'));
     }
 
     await Expense.create({
@@ -220,7 +220,7 @@ router.post('/thu-chi/income', async (req, res, next) => {
       dateValue: incomeDate, note
     });
     if (invalid) {
-      return res.status(400).redirect(monthRedirect(month, 'error=invalid'));
+      return res.redirect(303, monthRedirect(month, 'error=invalid'));
     }
 
     await Income.create({
@@ -237,7 +237,7 @@ router.post('/thu-chi/income', async (req, res, next) => {
 router.post('/thu-chi/expense/:id/delete', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-      return res.status(400).redirect(monthRedirect(req.body.month || req.query.month || '', 'error=invalid'));
+      return res.redirect(303, monthRedirect(req.body.month || req.query.month || '', 'error=invalid'));
     }
     await Expense.findByIdAndDelete(req.params.id);
     return res.redirect(monthRedirect(req.body.month || req.query.month || '', 'deleted=expense'));
@@ -250,7 +250,7 @@ router.post('/thu-chi/expense/:id/delete', async (req, res, next) => {
 router.post('/thu-chi/income/:id/delete', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-      return res.status(400).redirect(monthRedirect(req.body.month || req.query.month || '', 'error=invalid'));
+      return res.redirect(303, monthRedirect(req.body.month || req.query.month || '', 'error=invalid'));
     }
     await Income.findByIdAndDelete(req.params.id);
     return res.redirect(monthRedirect(req.body.month || req.query.month || '', 'deleted=income'));
@@ -264,18 +264,18 @@ router.post('/users/:id/delete', async (req, res, next) => {
   try {
     const userId = req.params.id;
     if (!mongoose.isValidObjectId(userId)) {
-      return res.status(400).redirect('/admin/users?error=invalid');
+      return res.redirect(303, '/admin/users?error=invalid');
     }
 
     if (String(req.user._id) === String(userId)) {
-      return res.status(400).redirect('/admin/users?error=self');
+      return res.redirect(303, '/admin/users?error=self');
     }
 
     const account = await User.findById(userId);
-    if (!account) return res.redirect('/admin/users?error=notfound');
+    if (!account) return res.redirect(303, '/admin/users?error=notfound');
 
     if (account.role === 'admin') {
-      return res.status(403).redirect('/admin/users?error=admin');
+      return res.redirect(303, '/admin/users?error=admin');
     }
 
     // Không xóa tài khoản khi người đó vẫn còn sách chưa trả.
@@ -284,7 +284,7 @@ router.post('/users/:id/delete', async (req, res, next) => {
       status: { $in: ['borrowing', 'overdue'] }
     });
     if (activeBorrow) {
-      return res.status(409).redirect('/admin/users?error=active');
+      return res.redirect(303, '/admin/users?error=active');
     }
 
     // Xóa lịch sử mượn của tài khoản cùng lúc để không để lại dữ liệu tham chiếu mồ côi.

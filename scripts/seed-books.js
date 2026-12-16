@@ -14,13 +14,26 @@ async function seed() {
   console.log('Database:', mongoose.connection.name);
 
   let created = 0;
+  let updated = 0;
   for (const item of books) {
-    if (await Book.exists({ title: item.title })) continue;
+    const existing = await Book.findOne({ title: item.title });
+    if (existing) {
+      const patch = {};
+      if (existing.stock == null) patch.stock = 20;
+      if (!existing.imagePublicId && item.image && existing.image !== item.image) {
+        patch.image = item.image;
+      }
+      if (Object.keys(patch).length > 0) {
+        await Book.updateOne({ _id: existing._id }, { $set: patch });
+        updated += 1;
+      }
+      continue;
+    }
     // Sách nạp mẫu cũng được nhập sẵn 20 cuốn vào kho.
     await Book.create({ ...item, stock: 20 });
     created += 1;
   }
-  console.log(`Da them ${created} sach moi, tong so sach: ${await Book.countDocuments()}`);
+  console.log(`Da them ${created} sach moi, cap nhat ${updated} sach, tong so sach: ${await Book.countDocuments()}`);
 }
 
 seed().catch((err) => {

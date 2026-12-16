@@ -127,6 +127,51 @@ block content
       font-size: 13px;
     }
 
+    .books-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 28px;
+    }
+
+    .books-pagination a,
+    .books-pagination .dots {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e1d2bf;
+      border-radius: 8px;
+      background: #fff;
+      color: #594331;
+      font-size: 14px;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .books-pagination a:hover {
+      background: #f7ead8;
+      color: #b45d1c;
+    }
+
+    .books-pagination a.active {
+      background: #c96b0b;
+      border-color: #c96b0b;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .books-pagination .dots {
+      border: none;
+      background: transparent;
+      min-width: 20px;
+      padding: 0;
+    }
+
     @media(max-width: 768px) {
       .books-layout {
         grid-template-columns: 1fr;
@@ -168,9 +213,15 @@ block content
       // DANH SÁCH SÁCH BÊN PHẢI
       main.books-main
         section(aria-labelledby="books-heading")
+          - const pg = typeof page !== 'undefined' ? page : 1
+          - const pages = typeof totalPages !== 'undefined' ? totalPages : 1
+          - const totalCount = typeof total !== 'undefined' ? total : books.length
           .books-section-heading
             h2#books-heading Danh sách sách
-            span.books-count #{books.length} cuốn sách
+            span.books-count
+              | #{totalCount} cuốn sách
+              if pages > 1
+                |  · trang #{pg}/#{pages}
 
           if books.length
             .books-grid
@@ -181,6 +232,21 @@ block content
             .empty
               h3 Chưa có sách
               p.mb-0 Danh sách sách sẽ được cập nhật sớm.
+
+          if pages > 1
+            - const qs = currentCategory ? 'category=' + encodeURIComponent(currentCategory) + '&' : ''
+            - const pageHref = (n) => '/book?' + qs + 'page=' + n
+            - const nums = []
+            - for (let n = 1; n <= pages; n++) { if (n === 1 || n === pages || Math.abs(n - pg) <= 2) nums.push(n) }
+            nav.books-pagination(aria-label="Phân trang danh sách sách")
+              if pg > 1
+                a(href=pageHref(pg - 1) rel="prev") ‹ Trước
+              each n, i in nums
+                if i > 0 && n - nums[i - 1] > 1
+                  span.dots …
+                a(href=pageHref(n) class=n === pg ? 'active' : '' aria-current=n === pg ? 'page' : undefined)= n
+              if pg < pages
+                a(href=pageHref(pg + 1) rel="next") Sau ›
 
         p.books-source-note
           | Ảnh bìa và nội dung sách thuộc tác giả, nhà xuất bản.

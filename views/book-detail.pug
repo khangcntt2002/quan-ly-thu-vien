@@ -42,6 +42,9 @@ block content
                         dt Phí mượn mỗi ngày
                         dd= (book.dailyRentalFee || 5000).toLocaleString('vi-VN') + ' ₫/ngày'
 
+                        dt Tồn kho
+                        dd= (book.stock != null ? book.stock : 0) + ' cuốn'
+
                     h3 Giới thiệu sách
                     .book-detail-desc
                         p= book.description || 'Đang cập nhật nội dung...'
@@ -64,7 +67,7 @@ block content
                                         | Phí mượn: #{(book.dailyRentalFee || 5000).toLocaleString('vi-VN')} ₫/ngày
                                     .mb-2
                                         label.form-label Hẹn trả trước:
-                                        input.form-control(type="date" name="dueDate" min=new Date().toLocaleDateString('en-CA') required)
+                                        input.form-control(type="date" name="dueDate" min=new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }) required)
                                     button(type="submit").btn-muon-sach
                                         i.bi.bi-credit-card.me-1
                                         | Tiếp tục thanh toán

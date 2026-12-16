@@ -112,9 +112,17 @@ exports.getBookPage = async (req, res) => {
             filter.menuCategory = selectedCategory;
         }
 
+        // Phân trang: mỗi trang 24 cuốn (trước đây giới hạn cứng 200 cuốn nên kho lớn bị cắt)
+        const PAGE_SIZE = 24;
+        const total = await Book.countDocuments(filter);
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        const requestedPage = parseInt(req.query.page, 10);
+        const page = Math.min(Math.max(Number.isInteger(requestedPage) ? requestedPage : 1, 1), totalPages);
+
         const books = await Book.find(filter)
-            .sort({ createdAt: -1 })
-            .limit(200)
+            .sort({ createdAt: -1, _id: -1 })
+            .skip((page - 1) * PAGE_SIZE)
+            .limit(PAGE_SIZE)
             .lean();
 
         res.render("books", {
@@ -123,6 +131,9 @@ exports.getBookPage = async (req, res) => {
             books,
             categories,
             selectedCategory,
+            page,
+            totalPages,
+            total,
             user: req.user // Truyền thông tin người dùng ra giao diện
         });
 

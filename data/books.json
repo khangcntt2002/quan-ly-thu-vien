@@ -8,7 +8,8 @@
     "description": "Tài liệu tham khảo đầy đủ và chi tiết nhất về JavaScript hiện đại.",
     "url": "https://www.oreilly.com/library/view/javascript-the-definitive/9781491952023/",
     "image": "https://covers.openlibrary.org/b/isbn/9781491952023-L.jpg",
-    "price": 294000
+    "price": 294000,
+    "stock": 20
   },
   {
     "title": "Learning React",
@@ -18,8 +19,9 @@
     "edition": "Ấn bản thứ 2",
     "description": "Xây dựng giao diện người dùng hiện đại với React và Hooks.",
     "url": "https://www.oreilly.com/library/view/learning-react-2nd/9781492051462/",
-    "image": "https://covers.openlibrary.org/b/isbn/9781492051462-L.jpg",
-    "price": 260000
+    "image": "https://covers.openlibrary.org/b/isbn/9781492051725-L.jpg",
+    "price": 260000,
+    "stock": 20
   },
   {
     "title": "Node.js Design Patterns",
@@ -29,8 +31,9 @@
     "edition": "Ấn bản thứ 3",
     "description": "Viết mã có hiệu suất và dễ bảo trì với các mẫu thiết kế Node.js.",
     "url": "https://www.packtpub.com/product/node-js-design-patterns-third-edition/9781839214110",
-    "image": "https://covers.openlibrary.org/b/isbn/9781839214110-L.jpg",
-    "price": 175000
+    "image": "https://covers.openlibrary.org/b/isbn/9781785885587-L.jpg",
+    "price": 175000,
+    "stock": 20
   },
   {
     "title": "Introduction to Algorithms",
@@ -41,7 +44,8 @@
     "description": "Sách giáo khoa kinh điển về các thuật toán và cấu trúc dữ liệu.",
     "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
     "image": "https://covers.openlibrary.org/b/isbn/9780262046305-L.jpg",
-    "price": 1250000
+    "price": 1250000,
+    "stock": 20
   },
   {
     "title": "The Art of Unit Testing",
@@ -52,7 +56,8 @@
     "description": "Viết mã kiểm thử đáng tin cậy, dễ bảo trì và có ý nghĩa.",
     "url": "https://www.manning.com/books/the-art-of-unit-testing-third-edition",
     "image": "https://covers.openlibrary.org/b/isbn/9781617297045-L.jpg",
-    "price": 320000
+    "price": 320000,
+    "stock": 20
   },
   {
     "title": "Refactoring: Improving the Design of Existing Code",
@@ -63,7 +68,8 @@
     "description": "Cách cải thiện cấu trúc mã nguồn mà không thay đổi hành vi bên ngoài.",
     "url": "https://martinfowler.com/books/refactoring.html",
     "image": "https://covers.openlibrary.org/b/isbn/9780134757599-L.jpg",
-    "price": 390000
+    "price": 390000,
+    "stock": 20
   },
   {
     "title": "You Don't Know JS: ES6 & Beyond",
@@ -73,8 +79,9 @@
     "edition": "Bản 2016",
     "description": "Khám phá các tính năng mới của ECMAScript 6 và các phiên bản sau.",
     "url": "https://github.com/getify/You-Dont-Know-JS",
-    "image": "https://covers.openlibrary.org/b/isbn/9781491933695-L.jpg",
-    "price": 220000
+    "image": "https://covers.openlibrary.org/b/isbn/9781491924464-L.jpg",
+    "price": 220000,
+    "stock": 20
   },
   {
     "title": "Python Crash Course",
@@ -85,7 +92,8 @@
     "description": "Học lập trình Python nhanh chóng qua dự án thực tế.",
     "url": "https://nostarch.com/pythoncrashcourse2e",
     "image": "https://covers.openlibrary.org/b/isbn/9781593276034-L.jpg",
-    "price": 290000
+    "price": 290000,
+    "stock": 20
   },
   {
     "title": "The Pragmatic Thinking and Learning",
@@ -96,7 +104,8 @@
     "description": "Cách tư duy và học hiệu quả hơn trong nghề phát triển phần mềm.",
     "url": "https://pragprog.com/titles/ahptl/pragmatic-thinking-and-learning/",
     "image": "https://covers.openlibrary.org/b/isbn/9781934356050-L.jpg",
-    "price": 280000
+    "price": 280000,
+    "stock": 20
   },
   {
     "title": "Domain-Driven Design",
@@ -107,7 +116,8 @@
     "description": "Xử lý độ phức tạp trong thiết kế phần mềm bằng mô hình hóa miền nghiệp vụ.",
     "url": "https://www.domainlanguage.com/books/",
     "image": "https://covers.openlibrary.org/b/isbn/9780321125217-L.jpg",
-    "price": 420000
+    "price": 420000,
+    "stock": 20
   },
   {
     "title": "1984",
@@ -118,7 +128,8 @@
     "description": "Cảnh báo về chế độ toàn quyền, giám sát và sự thật bị bóp méo.",
     "url": "https://www.planetebook.com/free-ebooks/1984/",
     "image": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
-    "price": 120000
+    "price": 120000,
+    "stock": 20
   },
   {
     "title": "Animal Farm",
@@ -129,7 +140,8 @@
     "description": "Câu chuyện ngụ ngôn về quyền lực và sự tha hóa của người lãnh đạo.",
     "url": "https://www.gutenberg.org/ebooks/2000",
     "image": "https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg",
-    "price": 95000
+    "price": 95000,
+    "stock": 20
   },
   {
     "title": "The Hobbit",
@@ -140,7 +152,8 @@
     "description": "Cuộc phiêu lưu của Bilbo Baggins trong hành trình tìm kho báu.",
     "url": "https://www.houghtonmifflinbooks.com/books/the-hobbit",
     "image": "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
-    "price": 180000
+    "price": 180000,
+    "stock": 20
   },
   {
     "title": "Fahrenheit 451",
@@ -150,8 +163,9 @@
     "edition": "Bản phổ thông",
     "description": "Thế giới nơi sách bị đốt cháy và tư duy độc lập bị đàn áp.",
     "url": "https://www.penguinrandomhouse.ca/books/159782/fahrenheit-451-by-ray-bradbury/9780451526748",
-    "image": "https://covers.openlibrary.org/b/isbn/9780451526748-L.jpg",
-    "price": 125000
+    "image": "https://covers.openlibrary.org/b/isbn/9781451673319-L.jpg",
+    "price": 125000,
+    "stock": 20
   },
   {
     "title": "The Alchemist",
@@ -161,8 +175,9 @@
     "edition": "Bản tiếng Anh",
     "description": "Hành trình tìm kiếm bản thân và theo đuổi ước mơ.",
     "url": "https://paulocoelhoblog.com/the-alchemist/",
-    "image": "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg",
-    "price": 135000
+    "image": "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+    "price": 135000,
+    "stock": 20
   },
   {
     "title": "Crime and Punishment",
@@ -173,7 +188,8 @@
     "description": "Tội lỗi, hối hận và sự thức tỉnh về đạo đức con người.",
     "url": "https://www.gutenberg.org/ebooks/2554",
     "image": "https://covers.openlibrary.org/b/isbn/9780486415871-L.jpg",
-    "price": 190000
+    "price": 190000,
+    "stock": 20
   },
   {
     "title": "The Catcher in the Rye",
@@ -184,7 +200,8 @@
     "description": "Nỗi cô đơn và khủng hoảng bản thân của thanh thiếu niên trong xã hội.",
     "url": "https://www.penguinrandomhouse.com/books/166971/the-catcher-in-the-rye-by-j-d-salinger/9780316769488",
     "image": "https://covers.openlibrary.org/b/isbn/9780316769488-L.jpg",
-    "price": 145000
+    "price": 145000,
+    "stock": 20
   },
   {
     "title": "One Hundred Years of Solitude",
@@ -195,7 +212,8 @@
     "description": "Lịch sử bảy đời gia đình Buendía trong thế giới huyền ảo và thực tại.",
     "url": "https://www.penguinrandomhouse.com/books/159781/one-hundred-years-of-solitude-by-gabriel-garcia-marquez/9780525635642",
     "image": "https://covers.openlibrary.org/b/isbn/9780525635642-L.jpg",
-    "price": 210000
+    "price": 210000,
+    "stock": 20
   },
   {
     "title": "Man's Search for Meaning",
@@ -206,7 +224,8 @@
     "description": "Tìm kiếm ý nghĩa cuộc sống ngay trong hoàn cảnh khắc nghiệt nhất.",
     "url": "https://www.beacon.org/Man-s-Search-for-Meaning-P1158.aspx",
     "image": "https://covers.openlibrary.org/b/isbn/9780807014295-L.jpg",
-    "price": 145000
+    "price": 145000,
+    "stock": 20
   },
   {
     "title": "The 7 Habits of Highly Effective People",
@@ -217,7 +236,8 @@
     "description": "Xây dựng nhân cách và thói quen để thành công bền vững.",
     "url": "https://www.simonandschuster.com/books/The-7-Habits-of-Highly-Effective-People/Stephen-R-Covey/9781982137274",
     "image": "https://covers.openlibrary.org/b/isbn/9781982137274-L.jpg",
-    "price": 220000
+    "price": 220000,
+    "stock": 20
   },
   {
     "title": "Thinking, Fast and Slow",
@@ -228,7 +248,8 @@
     "description": "Hai hệ thống tư duy chi phối cách ta nghĩ và ra quyết định.",
     "url": "https://us.penguinrandomhouse.com/books/159780/thinking-fast-and-slow-by-daniel-kahneman/9780374533557",
     "image": "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg",
-    "price": 260000
+    "price": 260000,
+    "stock": 20
   },
   {
     "title": "Flow: The Psychology of Optimal Experience",
@@ -239,7 +260,8 @@
     "description": "Trạng thái đắm chìm và tận hưởng tối đa trong công việc và cuộc sống.",
     "url": "https://www.harpercollins.com/products/flow-9780061339202",
     "image": "https://covers.openlibrary.org/b/isbn/9780061339202-L.jpg",
-    "price": 250000
+    "price": 250000,
+    "stock": 20
   },
   {
     "title": "The Richest Man in Babylon",
@@ -249,8 +271,9 @@
     "edition": "Bản phổ thông",
     "description": "Nguyên tắc quản lý tiền bạc đơn giản nhưng vĩnh cửu.",
     "url": "https://www.penguinrandomhouse.com/books/294772/the-richest-man-in-babylon-by-george-s-clason/9780451531896",
-    "image": "https://covers.openlibrary.org/b/isbn/9780451531896-L.jpg",
-    "price": 120000
+    "image": "https://covers.openlibrary.org/b/isbn/9780451205360-L.jpg",
+    "price": 120000,
+    "stock": 20
   },
   {
     "title": "Think and Grow Rich",
@@ -261,7 +284,8 @@
     "description": "Nguyên tắc tư duy và hành động dẫn đến thành công và giàu có.",
     "url": "https://www.penguinrandomhouse.com/books/159783/think-and-grow-rich-by-napoleon-hill/9780451528742",
     "image": "https://covers.openlibrary.org/b/isbn/9780451528742-L.jpg",
-    "price": 135000
+    "price": 135000,
+    "stock": 20
   },
   {
     "title": "The Intelligent Investor",
@@ -272,7 +296,8 @@
     "description": "Nguyên tắc đầu tư giá trị kinh điển trên thị trường tài chính.",
     "url": "https://www.harpercollins.com/products/the-intelligent-investor-revised-edition-benjamin-graham?variant=30210576875554",
     "image": "https://covers.openlibrary.org/b/isbn/9780060555665-L.jpg",
-    "price": 320000
+    "price": 320000,
+    "stock": 20
   },
   {
     "title": "Educated",
@@ -283,7 +308,8 @@
     "description": "Hành trình vượt lên hoàn cảnh và sức mạnh của tri thức.",
     "url": "https://www.penguinrandomhouse.com/books/535407/educated-by-tara-westover/9780399590504",
     "image": "https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg",
-    "price": 190000
+    "price": 190000,
+    "stock": 20
   },
   {
     "title": "Factfulness",
@@ -293,8 +319,9 @@
     "edition": "Bản tiếng Anh",
     "description": "Nhìn nhận thế giới với dữ liệu thực tế thay vì định kiến bi quan.",
     "url": "https://factfulnessbook.com/",
-    "image": "https://covers.openlibrary.org/b/isbn/9781250105334-L.jpg",
-    "price": 210000
+    "image": "https://covers.openlibrary.org/b/isbn/9781250107817-L.jpg",
+    "price": 210000,
+    "stock": 20
   },
   {
     "title": "The Laws of Human Nature",
@@ -304,8 +331,9 @@
     "edition": "Bản tiếng Anh",
     "description": "Hiểu động lực và hành vi của con người trong mọi hoàn cảnh.",
     "url": "https://www.penguinrandomhouse.com/books/531334/the-laws-of-human-nature-by-robert-greene/9780735224322",
-    "image": "https://covers.openlibrary.org/b/isbn/9780735224322-L.jpg",
-    "price": 280000
+    "image": "https://covers.openlibrary.org/b/isbn/9780525428145-L.jpg",
+    "price": 280000,
+    "stock": 20
   },
   {
     "title": "Atomic Habits",
@@ -316,7 +344,8 @@
     "description": "Xây dựng thói quen tốt từng bước nhỏ, thay đổi lớn trong dài hạn.",
     "url": "https://jamesclear.com/atomic-habits",
     "image": "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-    "price": 180000
+    "price": 180000,
+    "stock": 20
   },
   {
     "title": "The Power of Habit",
@@ -327,6 +356,847 @@
     "description": "Cơ chế hình thành thói quen và cách thay đổi chúng ở cá nhân và tổ chức.",
     "url": "https://charlesduhigg.com/the-power-of-habit/",
     "image": "https://covers.openlibrary.org/b/isbn/9780812981605-L.jpg",
-    "price": 190000
+    "price": 190000,
+    "stock": 20
+  },
+  {
+    "title": "Harry Potter và Hòn Đá Phù Thủy",
+    "author": "J.K. Rowling",
+    "category": "Tiểu thuyết kỳ ảo",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Bắt đầu cuộc hành trình kỳ diệu của cậu bé Harry Potter tại trường Hogwarts.",
+    "url": "https://www.pottermore.com/",
+    "image": "https://covers.openlibrary.org/b/isbn/9780545069670-L.jpg",
+    "price": 145000,
+    "stock": 20
+  },
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản phổ thông",
+    "description": "Câu chuyện về tình yêu, giàu có và giấc mơ Mỹ trong thời Đại Suy Thoái.",
+    "url": "https://www.penguinrandomhouse.com/books/159787/the-great-gatsby-by-f-scott-fitzgerald/9780743273565",
+    "image": "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg",
+    "price": 110000,
+    "stock": 20
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Mối quan hệ giữa Elizabeth Bennet và ông Darcy trong xã hội Anh thế kỷ 19.",
+    "url": "https://www.gutenberg.org/ebooks/1342",
+    "image": "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg",
+    "price": 105000,
+    "stock": 20
+  },
+  {
+    "title": "The Lord of the Rings",
+    "author": "J.R.R. Tolkien",
+    "category": "Tiểu thuyết kỳ ảo",
+    "menuCategory": "Văn học",
+    "edition": "Bản kỷ niệm",
+    "description": "Cuộc phiêu lưu tiêu diệt Chiếc Nhẫn Thần và giải cứu Trung Địa.",
+    "url": "https://www.houghtonmifflinbooks.com/books/the-lord-of-the-rings",
+    "image": "https://covers.openlibrary.org/b/isbn/9780544003415-L.jpg",
+    "price": 320000,
+    "stock": 20
+  },
+  {
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản phổ thông",
+    "description": "Một tương lai nơi con người được tạo trong phòng thí nghiệm và kiểm soát bằng thuốc phúc lợi.",
+    "url": "https://www.penguinrandomhouse.com/books/159784/brave-new-world-by-aldous-huxley/9780451529671",
+    "image": "https://covers.openlibrary.org/b/isbn/9780451529671-L.jpg",
+    "price": 120000,
+    "stock": 20
+  },
+  {
+    "title": "Wuthering Heights",
+    "author": "Emily Brontë",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Tình yêu đầy bão tố giữa Heathcliff và Catherine trên đồng hoang nước Anh.",
+    "url": "https://www.gutenberg.org/ebooks/768",
+    "image": "https://covers.openlibrary.org/b/isbn/9780141439556-L.jpg",
+    "price": 115000,
+    "stock": 20
+  },
+  {
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản phổ thông",
+    "description": "Cái giá của sự bất tử và vẻ đẹp vĩnh viễn.",
+    "url": "https://www.gutenberg.org/ebooks/174",
+    "image": "https://covers.openlibrary.org/b/isbn/9780141439570-L.jpg",
+    "price": 100000,
+    "stock": 20
+  },
+  {
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Thiết kế mã nguồn",
+    "menuCategory": "Công nghệ",
+    "edition": "Bản in lần thứ 12",
+    "description": "Hướng dẫn viết mã sạch, dễ đọc, dễ bảo trì và chuẩn mực nghề nghiệp.",
+    "url": "https://www.oreilly.com/library/view/clean-code-a/9780132350884/",
+    "image": "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
+    "price": 345000,
+    "stock": 20
+  },
+  {
+    "title": "Code Complete",
+    "author": "Steve McConnell",
+    "category": "Xây dựng phần mềm",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 2",
+    "description": "Hướng dẫn toàn diện về kỹ thuật xây dựng phần mềm chất lượng cao.",
+    "url": "https://www.microsoftpressstore.com/code-complete",
+    "image": "https://covers.openlibrary.org/b/isbn/9780735619678-L.jpg",
+    "price": 450000,
+    "stock": 20
+  },
+  {
+    "title": "Design Patterns",
+    "author": "Gang of Four",
+    "category": "Thiết kế phần mềm",
+    "menuCategory": "Công nghệ",
+    "edition": "Bản gốc",
+    "description": "23 mẫu thiết kế cơ bản cho lập trình hướng đối tượng.",
+    "url": "https://en.wikipedia.org/wiki/Design_Patterns",
+    "image": "https://covers.openlibrary.org/b/isbn/9780201633610-L.jpg",
+    "price": 420000,
+    "stock": 20
+  },
+  {
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "category": "JavaScript",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 3",
+    "description": "Giới thiệu lập trình với JavaScript qua ví dụ thực tế.",
+    "url": "https://eloquentjavascript.net/",
+    "image": "https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg",
+    "price": 240000,
+    "stock": 20
+  },
+  {
+    "title": "JavaScript: The Good Parts",
+    "author": "Douglas Crockford",
+    "category": "JavaScript",
+    "menuCategory": "Công nghệ",
+    "edition": "Bản 2008",
+    "description": "Khám phá những tính năng tốt đẹp nhất của JavaScript để lập trình hiệu quả.",
+    "url": "https://www.oreilly.com/library/view/javascript-the-good/9780596517748/",
+    "image": "https://covers.openlibrary.org/b/isbn/9780596517748-L.jpg",
+    "price": 165000,
+    "stock": 20
+  },
+  {
+    "title": "Python for Data Analysis",
+    "author": "Wes McKinney",
+    "category": "Python",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 3",
+    "description": "Xử lý dữ liệu với thư viện pandas — công cụ mạnh mẽ cho phân tích dữ liệu.",
+    "url": "https://wesmckinney.com/book/python-for-data-analysis",
+    "image": "https://covers.openlibrary.org/b/isbn/9781098104030-L.jpg",
+    "price": 295000,
+    "stock": 20
+  },
+  {
+    "title": "Fluent Python",
+    "author": "Luciano Ramalho",
+    "category": "Python",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 2",
+    "description": "Nắm vững các tính năng nâng cao và viết mã Python Pythonic.",
+    "url": "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056320/",
+    "image": "https://covers.openlibrary.org/b/isbn/9781492056355-L.jpg",
+    "price": 360000,
+    "stock": 20
+  },
+  {
+    "title": "Structure and Interpretation of Computer Programs",
+    "author": "Harold Abelson, Gerald Jay Sussman",
+    "category": "Khoa học máy tính",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 2",
+    "description": "Cơ bản về mô hình tính toán, ngôn ngữ lập trình và thiết kế chương trình.",
+    "url": "https://mitpress.mit.edu/sites/default/files/sicp/index.html",
+    "image": "https://covers.openlibrary.org/b/isbn/9780262510875-L.jpg",
+    "price": 390000,
+    "stock": 20
+  },
+  {
+    "title": "The Mythical Man-Month",
+    "author": "Frederick P. Brooks Jr.",
+    "category": "Quản lý dự án CNTT",
+    "menuCategory": "Công nghệ",
+    "edition": "Bản tái bản",
+    "description": "Kinh nghiệm và bài học quý giá trong quản lý dự án phần mềm lớn.",
+    "url": "https://en.wikipedia.org/wiki/The_Mythical_Man-Month",
+    "image": "https://covers.openlibrary.org/b/isbn/9780201835953-L.jpg",
+    "price": 275000,
+    "stock": 20
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "category": "Thiết kế hệ thống",
+    "menuCategory": "Công nghệ",
+    "edition": "Bản tiếng Anh",
+    "description": "Các nguyên tắc thiết kế cơ sở dữ liệu và hệ thống dữ liệu quy mô lớn.",
+    "url": "https://dataintensive.net/",
+    "image": "https://covers.openlibrary.org/b/isbn/9781449373320-L.jpg",
+    "price": 385000,
+    "stock": 20
+  },
+  {
+    "title": "Cracking the Coding Interview",
+    "author": "Gayle Laakmann McDowell",
+    "category": "Thuật toán",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 6",
+    "description": "189 câu hỏi phỏng vấn lập trình và giải thích chi tiết lời giải.",
+    "url": "https://www.crackingthecodinginterview.com/",
+    "image": "https://covers.openlibrary.org/b/isbn/9780984782857-L.jpg",
+    "price": 320000,
+    "stock": 20
+  },
+  {
+    "title": "Grokking Algorithms",
+    "author": "Aditya Bhargava",
+    "category": "Thuật toán",
+    "menuCategory": "Công nghệ",
+    "edition": "Bản 2016",
+    "description": "Học thuật toán qua hình ảnh và ví dụ trực quan, dễ hiểu và nhớ lâu.",
+    "url": "https://www.manning.com/books/grokking-algorithms",
+    "image": "https://covers.openlibrary.org/b/isbn/9781617292231-L.jpg",
+    "price": 265000,
+    "stock": 20
+  },
+  {
+    "title": "Computer Networks",
+    "author": "Andrew S. Tanenbaum, David J. Wetherall",
+    "category": "Mạng máy tính",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 6",
+    "description": "Nguyên lý và giao thức hoạt động của mạng máy tính hiện đại.",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-networks/P200000003522/9780132126953",
+    "image": "https://covers.openlibrary.org/b/isbn/9780132126953-L.jpg",
+    "price": 410000,
+    "stock": 20
+  },
+  {
+    "title": "Operating System Concepts",
+    "author": "Abraham Silberschatz, Greg Gagne, Peter B. Galvin",
+    "category": "Hệ điều hành",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản thứ 10",
+    "description": "Cơ chế hoạt động của hệ điều hành: quản lý tiến trình, bộ nhớ, tệp.",
+    "url": "https://www.wiley.com/en-us/Operating+System+Concepts%2C+10th+Edition-p-9781119456377",
+    "image": "https://covers.openlibrary.org/b/isbn/9781118063330-L.jpg",
+    "price": 400000,
+    "stock": 20
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "category": "Văn học hiện đại",
+    "menuCategory": "Văn học",
+    "edition": "Bản phổ thông",
+    "description": "Câu chuyện về công lý, lòng trắc ẩn và sự trưởng thành trong một thị trấn miền Nam nước Mỹ.",
+    "url": "https://www.harpercollins.com/products/to-kill-a-mockingbird-9780061120084",
+    "image": "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg",
+    "price": 130000,
+    "stock": 20
+  },
+  {
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupéry",
+    "category": "Tiểu thuyết truyền cảm",
+    "menuCategory": "Văn học",
+    "edition": "Bản song ngữ",
+    "description": "Câu chuyện vượt thời gian về tình yêu, tình bạn và giá trị của những điều tinh khôi.",
+    "url": "https://www.gutenberg.org/ebooks/17002",
+    "image": "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg",
+    "price": 95000,
+    "stock": 20
+  },
+  {
+    "title": "Don Quixote",
+    "author": "Miguel de Cervantes",
+    "category": "Văn học thế giới",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Hiệp sĩ mộng mơ cùng người trung thành Sancho Panza trên hành trình đầy hài hước và cảm động.",
+    "url": "https://www.gutenberg.org/ebooks/996",
+    "image": "https://covers.openlibrary.org/b/isbn/9780142437230-L.jpg",
+    "price": 210000,
+    "stock": 20
+  },
+  {
+    "title": "Anna Karenina",
+    "author": "Leo Tolstoy",
+    "category": "Văn học thế giới",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Bi kịch tình yêu và xã hội Nga thế kỷ 19 qua số phận của Anna Karenina.",
+    "url": "https://www.gutenberg.org/ebooks/2000",
+    "image": "https://covers.openlibrary.org/b/isbn/9780143035008-L.jpg",
+    "price": 230000,
+    "stock": 20
+  },
+  {
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Hành trình trưởng thành và tìm kiếm tình yêu của Jane Eyre — một người phụ nữ kiên cường.",
+    "url": "https://www.gutenberg.org/ebooks/1260",
+    "image": "https://covers.openlibrary.org/b/isbn/9780141441146-L.jpg",
+    "price": 125000,
+    "stock": 20
+  },
+  {
+    "title": "Moby Dick",
+    "author": "Herman Melville",
+    "category": "Văn học thế giới",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Cuộc săn tìm cá voi trắng — hành trình đầy ám ảnh và ý nghĩa biểu tượng sâu sắc.",
+    "url": "https://www.gutenberg.org/ebooks/2701",
+    "image": "https://covers.openlibrary.org/b/isbn/9780142437247-L.jpg",
+    "price": 240000,
+    "stock": 20
+  },
+  {
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoevsky",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Cuộc đấu tranh tâm lý, đức tin và đạo đức của gia đình Karamazov.",
+    "url": "https://www.gutenberg.org/ebooks/28054",
+    "image": "https://covers.openlibrary.org/b/isbn/9780374528362-L.jpg",
+    "price": 250000,
+    "stock": 20
+  },
+  {
+    "title": "Slaughterhouse-Five",
+    "author": "Kurt Vonnegut",
+    "category": "Văn học hiện đại",
+    "menuCategory": "Văn học",
+    "edition": "Bản phổ thông",
+    "description": "Câu chuyện về chiến tranh, thời gian và sự phi lý của cuộc sống.",
+    "url": "https://www.penguinrandomhouse.com/books/159786/slaughterhouse-five-by-kurt-vonnegut/9780440180296",
+    "image": "https://covers.openlibrary.org/b/isbn/9780440180296-L.jpg",
+    "price": 140000,
+    "stock": 20
+  },
+  {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "category": "Tiểu thuyết khoa học viễn tưởng",
+    "menuCategory": "Văn học",
+    "edition": "Bản kỷ niệm",
+    "description": "Cuộc đấu tranh giành kiểm soát hành tinh sa mạc Arrakis, nguồn gia vị quý giá nhất vũ trụ.",
+    "url": "https://www.penguinrandomhouse.com/books/159785/dune-by-frank-herbert/9780441013593",
+    "image": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg",
+    "price": 270000,
+    "stock": 20
+  },
+  {
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản dịch",
+    "description": "Câu chuyện trả thù, tình yêu và sự tha thứ của Edmond Dantès.",
+    "url": "https://www.gutenberg.org/ebooks/1184",
+    "image": "https://covers.openlibrary.org/b/isbn/9780141439624-L.jpg",
+    "price": 220000,
+    "stock": 20
+  },
+  {
+    "title": "Sapiens: A Brief History of Humankind",
+    "author": "Yuval Noah Harari",
+    "category": "Lịch sử",
+    "menuCategory": "Giáo trình",
+    "edition": "Bản tiếng Anh",
+    "description": "Lịch sử tiến hóa của loài người từ thời tiền sử đến hiện đại.",
+    "url": "https://www.penguinrandomhouse.com/books/535406/sapiens-by-yuval-noah-harari/9780062316097",
+    "image": "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+    "price": 310000,
+    "stock": 20
+  },
+  {
+    "title": "Homo Deus",
+    "author": "Yuval Noah Harari",
+    "category": "Triết học tương lai",
+    "menuCategory": "Giáo trình",
+    "edition": "Bản tiếng Anh",
+    "description": "Khám phá tương lai của nhân loại khi khoa học thay đổi bản chất con người.",
+    "url": "https://www.penguinrandomhouse.com/books/535408/homo-deus-by-yuval-noah-harari/9780062464317",
+    "image": "https://covers.openlibrary.org/b/isbn/9780062464316-L.jpg",
+    "price": 330000,
+    "stock": 20
+  },
+  {
+    "title": "Zero to One",
+    "author": "Peter Thiel",
+    "category": "Khởi nghiệp",
+    "menuCategory": "Kinh tế",
+    "edition": "Bản tiếng Anh",
+    "description": "Cách xây dựng công ty tạo ra điều mới mẻ thay vì cạnh tranh trong thị trường đã có.",
+    "url": "https://www.penguinrandomhouse.com/books/531333/zero-to-one-by-peter-thiel/9780804139159",
+    "image": "https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg",
+    "price": 235000,
+    "stock": 20
+  },
+  {
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "category": "Khởi nghiệp",
+    "menuCategory": "Kinh tế",
+    "edition": "Bản tiếng Anh",
+    "description": "Phương pháp khởi nghiệp nhanh, thử nghiệm và lặp lại liên tục.",
+    "url": "https://www.crownpublishing.com/books/the-lean-startup",
+    "image": "https://covers.openlibrary.org/b/isbn/9780307887894-L.jpg",
+    "price": 255000,
+    "stock": 20
+  },
+  {
+    "title": "Freakonomics",
+    "author": "Steven D. Levitt & Stephen J. Dubner",
+    "category": "Kinh tế học hành vi",
+    "menuCategory": "Kinh tế",
+    "edition": "Bản tiếng Anh",
+    "description": "Kinh tế học thú vị, khám phá những động lực ẩn sau hành vi của con người.",
+    "url": "https://www.penguinrandomhouse.com/books/159788/freakonomics-by-steven-d-levitt-and-stephen-j-dubner/9780062316097",
+    "image": "https://covers.openlibrary.org/b/isbn/9780060731335-L.jpg",
+    "price": 215000,
+    "stock": 20
+  },
+  {
+    "title": "Good to Great",
+    "author": "Jim Collins",
+    "category": "Quản lý kinh doanh",
+    "menuCategory": "Kinh tế",
+    "edition": "Bản tiếng Anh",
+    "description": "Tại sao một số công ty bước từ mức tốt lên vĩ đại trong khi những công ty khác thì không.",
+    "url": "https://www.jimcollins.com/books/good-to-great/",
+    "image": "https://covers.openlibrary.org/b/isbn/9780066620992-L.jpg",
+    "price": 275000,
+    "stock": 20
+  },
+  {
+    "title": "The 4-Hour Workweek",
+    "author": "Tim Ferriss",
+    "category": "Quản lý thời gian",
+    "menuCategory": "Kỹ năng sống",
+    "edition": "Bản tiếng Anh",
+    "description": "Cách thoát khỏi công việc 9-5 và sống ở bất cứ đâu trên thế giới.",
+    "url": "https://www.crownpublishing.com/books/the-4-hour-workweek",
+    "image": "https://covers.openlibrary.org/b/isbn/9780307465351-L.jpg",
+    "price": 245000,
+    "stock": 20
+  },
+  {
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "category": "Tập trung công việc",
+    "menuCategory": "Kỹ năng sống",
+    "edition": "Bản tiếng Anh",
+    "description": "Quy tắc để làm việc sâu, tập trung và tạo ra giá trị cao trong thế giới phân tâm.",
+    "url": "https://www.calnewport.com/books/deep-work/",
+    "image": "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
+    "price": 230000,
+    "stock": 20
+  },
+  {
+    "title": "Digital Minimalism",
+    "author": "Cal Newport",
+    "category": "Quản lý công nghệ",
+    "menuCategory": "Kỹ năng sống",
+    "edition": "Bản tiếng Anh",
+    "description": "Chọn lọc cách sử dụng công nghệ để nó phục vụ cuộc sống của bạn thay vì chiếm lấy bạn.",
+    "url": "https://www.calnewport.com/books/digital-minimalism/",
+    "image": "https://covers.openlibrary.org/b/isbn/9780525536512-L.jpg",
+    "price": 200000,
+    "stock": 20
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "category": "Phát triển bản thân",
+    "menuCategory": "Kỹ năng sống",
+    "edition": "Bản tiếng Anh",
+    "description": "Cách chấp nhận sự khó khăn và tập trung vào những điều thực sự quan trọng.",
+    "url": "https://www.penguinrandomhouse.com/books/531335/the-subtle-art-of-not-giving-a-fuck-by-mark-manson/9780062457713",
+    "image": "https://covers.openlibrary.org/b/isbn/9780062457714-L.jpg",
+    "price": 175000,
+    "stock": 20
+  },
+  {
+    "title": "You Are a Badass",
+    "author": "Jen Sincero",
+    "category": "Tự giúp mình",
+    "menuCategory": "Kỹ năng sống",
+    "edition": "Bản tiếng Anh",
+    "description": "Cách thay đổi tư duy, tự tin và tạo ra cuộc sống mà bạn mong muốn.",
+    "url": "https://www.penguinrandomhouse.com/books/531336/you-are-a-badass-by-jen-sincero/9780762469386",
+    "image": "https://covers.openlibrary.org/b/isbn/9780762447695-L.jpg",
+    "price": 160000,
+    "stock": 20
+  },
+  {
+    "title": "Charlotte's Web",
+    "author": "E. B. White",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bản kỷ niệm",
+    "description": "Câu chuyện cảm động về tình bạn giữa chú heo Wilbur và nàng nhện Charlotte.",
+    "url": "https://openlibrary.org/isbn/9780064400558",
+    "image": "https://covers.openlibrary.org/b/isbn/9780064400558-L.jpg",
+    "price": 110000,
+    "stock": 20
+  },
+  {
+    "title": "Matilda",
+    "author": "Roald Dahl",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bản Puffin",
+    "description": "Cô bé thiên tài Matilda dùng trí thông minh và năng lực đặc biệt để chống lại những người lớn xấu tính.",
+    "url": "https://openlibrary.org/isbn/9780142410370",
+    "image": "https://covers.openlibrary.org/b/isbn/9780142410370-L.jpg",
+    "price": 120000,
+    "stock": 20
+  },
+  {
+    "title": "Charlie and the Chocolate Factory",
+    "author": "Roald Dahl",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bản Puffin",
+    "description": "Chuyến tham quan nhà máy sô-cô-la kỳ diệu của ông Willy Wonka dành cho cậu bé Charlie.",
+    "url": "https://openlibrary.org/isbn/9780142410318",
+    "image": "https://covers.openlibrary.org/b/isbn/9780142410318-L.jpg",
+    "price": 120000,
+    "stock": 20
+  },
+  {
+    "title": "The Very Hungry Caterpillar",
+    "author": "Eric Carle",
+    "category": "Sách tranh",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bìa cứng",
+    "description": "Cuốn sách tranh kinh điển giúp bé học đếm, học các ngày trong tuần qua hành trình của chú sâu háu ăn.",
+    "url": "https://openlibrary.org/isbn/9780399226908",
+    "image": "https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg",
+    "price": 150000,
+    "stock": 20
+  },
+  {
+    "title": "Where the Wild Things Are",
+    "author": "Maurice Sendak",
+    "category": "Sách tranh",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bìa cứng",
+    "description": "Chuyến phiêu lưu tới xứ sở của những quái vật đáng yêu trong trí tưởng tượng của cậu bé Max.",
+    "url": "https://openlibrary.org/isbn/9780060254926",
+    "image": "https://covers.openlibrary.org/b/isbn/9780060254926-L.jpg",
+    "price": 160000,
+    "stock": 20
+  },
+  {
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Penguin Classics",
+    "description": "Cô bé Alice rơi xuống hang thỏ và lạc vào thế giới kỳ lạ đầy nghịch lý.",
+    "url": "https://openlibrary.org/isbn/9780141439761",
+    "image": "https://covers.openlibrary.org/b/isbn/9780141439761-L.jpg",
+    "price": 130000,
+    "stock": 20
+  },
+  {
+    "title": "The Lion, the Witch and the Wardrobe",
+    "author": "C. S. Lewis",
+    "category": "Tiểu thuyết kỳ ảo thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Biên niên sử Narnia #1",
+    "description": "Bốn anh chị em bước qua chiếc tủ quần áo và tìm thấy vương quốc Narnia bị phù thủy trắng phong ấn.",
+    "url": "https://openlibrary.org/isbn/9780064404990",
+    "image": "https://covers.openlibrary.org/b/isbn/9780064404990-L.jpg",
+    "price": 140000,
+    "stock": 20
+  },
+  {
+    "title": "Winnie-the-Pooh",
+    "author": "A. A. Milne",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bản minh họa màu",
+    "description": "Những cuộc phiêu lưu ấm áp của chú gấu Pooh và những người bạn trong Rừng Trăm Mẫu.",
+    "url": "https://openlibrary.org/isbn/9780525444435",
+    "image": "https://covers.openlibrary.org/b/isbn/9780525444435-L.jpg",
+    "price": 130000,
+    "stock": 20
+  },
+  {
+    "title": "Diary of a Wimpy Kid",
+    "author": "Jeff Kinney",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Tập 1",
+    "description": "Nhật ký hài hước của cậu học sinh Greg Heffley về những rắc rối ở trường trung học.",
+    "url": "https://openlibrary.org/isbn/9780810993136",
+    "image": "https://covers.openlibrary.org/b/isbn/9780810993136-L.jpg",
+    "price": 150000,
+    "stock": 20
+  },
+  {
+    "title": "Wonder",
+    "author": "R. J. Palacio",
+    "category": "Truyện thiếu nhi",
+    "menuCategory": "Thiếu nhi",
+    "edition": "Bản tiêu chuẩn",
+    "description": "Câu chuyện về cậu bé Auggie có khuôn mặt khác biệt và bài học về lòng tử tế.",
+    "url": "https://openlibrary.org/isbn/9780375869020",
+    "image": "https://covers.openlibrary.org/b/isbn/9780375869020-L.jpg",
+    "price": 170000,
+    "stock": 20
+  },
+  {
+    "title": "English Grammar in Use",
+    "author": "Raymond Murphy",
+    "category": "Ngữ pháp tiếng Anh",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Ấn bản thứ 5",
+    "description": "Giáo trình ngữ pháp tiếng Anh bán chạy nhất thế giới dành cho trình độ trung cấp.",
+    "url": "https://openlibrary.org/isbn/9781108457651",
+    "image": "https://covers.openlibrary.org/b/isbn/9781108457651-L.jpg",
+    "price": 260000,
+    "stock": 20
+  },
+  {
+    "title": "Oxford Advanced Learner's Dictionary",
+    "author": "A. S. Hornby",
+    "category": "Từ điển",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Ấn bản thứ 10",
+    "description": "Từ điển Anh-Anh dành cho người học nâng cao, kèm ví dụ và hướng dẫn phát âm.",
+    "url": "https://openlibrary.org/isbn/9780194798679",
+    "image": "https://covers.openlibrary.org/b/isbn/9780194798495-L.jpg",
+    "price": 420000,
+    "stock": 20
+  },
+  {
+    "title": "Practical English Usage",
+    "author": "Michael Swan",
+    "category": "Ngữ pháp tiếng Anh",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Ấn bản thứ 4",
+    "description": "Sổ tay giải đáp các thắc mắc thường gặp về cách dùng tiếng Anh.",
+    "url": "https://openlibrary.org/isbn/9780194202466",
+    "image": "https://covers.openlibrary.org/b/isbn/9780194202411-L.jpg",
+    "price": 320000,
+    "stock": 20
+  },
+  {
+    "title": "Word Power Made Easy",
+    "author": "Norman Lewis",
+    "category": "Từ vựng tiếng Anh",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Bản cập nhật",
+    "description": "Phương pháp mở rộng vốn từ vựng tiếng Anh theo gốc từ và chủ đề.",
+    "url": "https://openlibrary.org/isbn/9780679721949",
+    "image": "https://covers.openlibrary.org/b/isbn/9780671741907-L.jpg",
+    "price": 230000,
+    "stock": 20
+  },
+  {
+    "title": "Genki I: An Integrated Course in Elementary Japanese",
+    "author": "Eri Banno",
+    "category": "Tiếng Nhật",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Ấn bản thứ 3",
+    "description": "Giáo trình tiếng Nhật sơ cấp phổ biến, có kèm bài tập và hội thoại.",
+    "url": "https://openlibrary.org/isbn/9784789014403",
+    "image": "https://covers.openlibrary.org/b/isbn/9784789014403-L.jpg",
+    "price": 480000,
+    "stock": 20
+  },
+  {
+    "title": "Fluent Forever",
+    "author": "Gabriel Wyner",
+    "category": "Phương pháp học ngoại ngữ",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Bản tiêu chuẩn",
+    "description": "Cách học bất kỳ ngoại ngữ nào nhanh và nhớ lâu bằng hình ảnh và lặp lại ngắt quãng.",
+    "url": "https://openlibrary.org/isbn/9780385348119",
+    "image": "https://covers.openlibrary.org/b/isbn/9780385348119-L.jpg",
+    "price": 250000,
+    "stock": 20
+  },
+  {
+    "title": "The Elements of Style",
+    "author": "William Strunk Jr. và E. B. White",
+    "category": "Kỹ năng viết",
+    "menuCategory": "Ngoại ngữ",
+    "edition": "Ấn bản thứ 4",
+    "description": "Cẩm nang kinh điển về văn phong và cách viết tiếng Anh rõ ràng, súc tích.",
+    "url": "https://openlibrary.org/isbn/9780205309023",
+    "image": "https://covers.openlibrary.org/b/isbn/9780205309023-L.jpg",
+    "price": 150000,
+    "stock": 20
+  },
+  {
+    "title": "Guns, Germs, and Steel",
+    "author": "Jared Diamond",
+    "category": "Lịch sử thế giới",
+    "menuCategory": "Lịch sử",
+    "edition": "Bản cập nhật",
+    "description": "Vì sao các nền văn minh phát triển không đồng đều? Lý giải từ địa lý, môi trường và dịch bệnh.",
+    "url": "https://openlibrary.org/isbn/9780393317558",
+    "image": "https://covers.openlibrary.org/b/isbn/9780393317558-L.jpg",
+    "price": 270000,
+    "stock": 20
+  },
+  {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "category": "Hồi ký lịch sử",
+    "menuCategory": "Lịch sử",
+    "edition": "Bản định bản",
+    "description": "Nhật ký của cô bé Anne Frank trong thời gian lánh nạn thời Thế chiến thứ hai.",
+    "url": "https://openlibrary.org/isbn/9780553296983",
+    "image": "https://covers.openlibrary.org/b/isbn/9780553296983-L.jpg",
+    "price": 150000,
+    "stock": 20
+  },
+  {
+    "title": "SPQR: A History of Ancient Rome",
+    "author": "Mary Beard",
+    "category": "Lịch sử cổ đại",
+    "menuCategory": "Lịch sử",
+    "edition": "Bản bìa mềm",
+    "description": "Lược sử gần một nghìn năm của La Mã cổ đại, từ thành quốc nhỏ đến đế chế rộng lớn.",
+    "url": "https://openlibrary.org/isbn/9781631492228",
+    "image": "https://covers.openlibrary.org/b/isbn/9780871404237-L.jpg",
+    "price": 320000,
+    "stock": 20
+  },
+  {
+    "title": "The Art of War",
+    "author": "Sun Tzu",
+    "category": "Lịch sử quân sự",
+    "menuCategory": "Lịch sử",
+    "edition": "Penguin Classics",
+    "description": "Binh thư cổ điển Trung Hoa về chiến lược và nghệ thuật lãnh đạo.",
+    "url": "https://openlibrary.org/isbn/9780140439199",
+    "image": "https://covers.openlibrary.org/b/isbn/9780140439199-L.jpg",
+    "price": 120000,
+    "stock": 20
+  },
+  {
+    "title": "The Silk Roads",
+    "author": "Peter Frankopan",
+    "category": "Lịch sử thế giới",
+    "menuCategory": "Lịch sử",
+    "edition": "Bản bìa mềm",
+    "description": "Nhìn lại lịch sử thế giới từ trung tâm là con đường tơ lụa.",
+    "url": "https://openlibrary.org/isbn/9781101912379",
+    "image": "https://covers.openlibrary.org/b/isbn/9781101912379-L.jpg",
+    "price": 300000,
+    "stock": 20
+  },
+  {
+    "title": "Vietnam: A History",
+    "author": "Stanley Karnow",
+    "category": "Lịch sử Việt Nam",
+    "menuCategory": "Lịch sử",
+    "edition": "Bản cập nhật",
+    "description": "Công trình nghiên cứu toàn cảnh về lịch sử Việt Nam và cuộc chiến tranh thế kỷ XX.",
+    "url": "https://openlibrary.org/isbn/9780140265477",
+    "image": "https://covers.openlibrary.org/b/isbn/9780140265477-L.jpg",
+    "price": 280000,
+    "stock": 20
+  },
+  {
+    "title": "The Rise and Fall of the Third Reich",
+    "author": "William L. Shirer",
+    "category": "Lịch sử hiện đại",
+    "menuCategory": "Lịch sử",
+    "edition": "Bản bìa mềm",
+    "description": "Lịch sử đầy đủ về Đức Quốc xã, dựa trên tài liệu và nhân chứng.",
+    "url": "https://openlibrary.org/isbn/9781451651683",
+    "image": "https://covers.openlibrary.org/b/isbn/9781451651683-L.jpg",
+    "price": 350000,
+    "stock": 20
+  },
+  {
+    "title": "The Old Man and the Sea",
+    "author": "Ernest Hemingway",
+    "category": "Văn học kinh điển",
+    "menuCategory": "Văn học",
+    "edition": "Bản Scribner",
+    "description": "Cuộc chiến kiên cường của lão ngư dân Santiago với con cá kiếm khổng lồ.",
+    "url": "https://openlibrary.org/isbn/9780684801223",
+    "image": "https://covers.openlibrary.org/b/isbn/9780684801223-L.jpg",
+    "price": 120000,
+    "stock": 20
+  },
+  {
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "category": "Tài chính cá nhân",
+    "menuCategory": "Kinh tế",
+    "edition": "Bản kỷ niệm 20 năm",
+    "description": "Những bài học tài chính từ hai người cha có cách nghĩ khác nhau về tiền.",
+    "url": "https://openlibrary.org/isbn/9781612680194",
+    "image": "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
+    "price": 180000,
+    "stock": 20
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "category": "Kỹ năng giao tiếp",
+    "menuCategory": "Kỹ năng sống",
+    "edition": "Bản cập nhật",
+    "description": "Nghệ thuật giao tiếp, thuyết phục và xây dựng quan hệ.",
+    "url": "https://openlibrary.org/isbn/9780671027032",
+    "image": "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
+    "price": 150000,
+    "stock": 20
+  },
+  {
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt và David Thomas",
+    "category": "Thiết kế mã nguồn",
+    "menuCategory": "Công nghệ",
+    "edition": "Ấn bản kỷ niệm 20 năm",
+    "description": "Những nguyên tắc thực tế giúp lập trình viên làm việc hiệu quả hơn.",
+    "url": "https://openlibrary.org/isbn/9780135957059",
+    "image": "https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg",
+    "price": 340000,
+    "stock": 20
   }
 ]

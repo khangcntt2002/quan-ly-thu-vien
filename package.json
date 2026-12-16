@@ -12,6 +12,8 @@
     "dev": "nodemon app.js",
     "seed:admin": "node scripts/seed-admin.js",
     "seed:books": "node scripts/seed-books.js",
+    "stock:20": "node scripts/set-stock-20.js",
+    "check:covers": "node scripts/check-covers.js",
     "backfill:prices": "node scripts/backfill-book-prices.js",
     "init:order-index": "node scripts/init-order-index.js",
     "validate:api": "node scripts/validate-openapi.js"

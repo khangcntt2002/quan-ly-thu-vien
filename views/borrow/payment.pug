@@ -11,7 +11,7 @@ block content
               span.badge.bg-warning.text-dark Bản demo
             p.text-secondary Bạn cần thanh toán phí mượn trước khi hệ thống tạo lượt mượn sách.
             .d-flex.gap-3.align-items-center.mb-4
-              img.rounded(src=book.image || '/images/default-book.svg' alt=book.title style='width:84px;height:112px;object-fit:cover')
+              img.rounded.book-thumb-cover(src=book.image || '/images/default-book.svg' alt=book.title style='width:84px;height:112px;object-fit:cover')
               div
                 h5.mb-1= book.title
                 p.text-secondary.mb-0= book.author

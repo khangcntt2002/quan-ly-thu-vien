@@ -125,7 +125,7 @@ block content
                             if formBook.image
                                 .mt-3
                                     p.small.text-secondary.mb-2 Ảnh bìa hiện có
-                                    img.img-thumbnail(src=formBook.image alt='Bìa sách ' + (formBook.title || '') width="150" height="200")
+                                    img.img-thumbnail.book-thumb-cover(src=formBook.image alt='Bìa sách ' + (formBook.title || '') width="150" height="200")
 
                     .d-flex.flex-column.flex-sm-row.justify-content-end.gap-2.mt-4
                         a#book-upload-back.btn.btn-outline-secondary(href=(isEdit ? '/book/' + book._id : '/book'))

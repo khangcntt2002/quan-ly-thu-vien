@@ -80,7 +80,7 @@ const bookSchema = new mongoose.Schema({
     stock: {
         type: Number,
         min: 0,
-        default: 0
+        default: 20
     },
 
     // Mã ảnh Cloudinary
